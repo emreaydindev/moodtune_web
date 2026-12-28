@@ -25,7 +25,7 @@ export interface SidebarItemData {
 export const MENU_ITEMS: SidebarItemData[] = [
     {
         id: "browse",
-        title: "Browse",
+        title: "For you",
         link: "/browse",
         section: "general",
         type: "link",

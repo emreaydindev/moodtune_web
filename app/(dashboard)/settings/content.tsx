@@ -1,6 +1,5 @@
 "use client";
 import {
-    Alert,
     Box,
     Button,
     Dialog,
@@ -28,8 +27,8 @@ import { exportGuestData, importGuestData, resetGuestData, updatePreferences, us
 
 function Section({ title, hint, children }: { title: string; hint?: string; children: React.ReactNode }) {
     return (
-        <Box component="section" sx={{ p: { xs: 2, md: 3 }, borderRadius: 4, bgcolor: "surfaceContainerLow", border: "1px solid", borderColor: "divider" }}>
-            <Typography variant="h6" component="h2" sx={{ fontWeight: 800 }}>
+        <Box component="section" sx={{ py: 3, borderTop: "1px solid", borderColor: "divider" }}>
+            <Typography variant="h6" component="h2">
                 {title}
             </Typography>
             {hint && (
@@ -75,17 +74,15 @@ export default function SettingsContent() {
     };
 
     return (
-        <Stack spacing={3} sx={{ maxWidth: 880 }}>
-            <Box>
-                <Typography variant="h4" component="h1" sx={{ fontFamily: "Sora", fontWeight: 800 }}>
+        <Stack spacing={0} sx={{ maxWidth: 760, pt: 2 }}>
+            <Box sx={{ pb: 3 }}>
+                <Typography variant="h4" component="h1">
                     Settings
                 </Typography>
-                <Typography color="text.secondary">Changes save straight away, in this browser.</Typography>
+                <Typography color="text.secondary" sx={{ mt: 0.5 }}>
+                    Changes save straight away, in this browser. Accounts that sync across devices are coming later.
+                </Typography>
             </Box>
-
-            <Alert severity="info" sx={{ borderRadius: 3 }}>
-                You&apos;re using MoodTune as a guest. Accounts that sync across devices are coming soon.
-            </Alert>
 
             <Section title="About you">
                 <Stack direction={{ xs: "column", sm: "row" }} spacing={2}>
@@ -141,17 +138,17 @@ export default function SettingsContent() {
 
             <Section title="Appearance">
                 <FormControlLabel
-                    control={<Switch checked={theme.palette.mode === "dark"} onChange={toggleColorMode} />}
-                    label="Dark mode"
+                    control={<Switch checked={theme.palette.mode === "light"} onChange={toggleColorMode} />}
+                    label="Light mode"
                 />
             </Section>
 
             <Section title="Your data" hint="Everything stays in this browser. Download a copy to move it to another device.">
                 <Stack direction={{ xs: "column", sm: "row" }} spacing={1.5}>
-                    <Button variant="outlined" startIcon={<FileDownloadOutlinedIcon />} onClick={download}>
+                    <Button variant="outlined" color="inherit" startIcon={<FileDownloadOutlinedIcon />} onClick={download}>
                         Export my data
                     </Button>
-                    <Button variant="outlined" startIcon={<FileUploadOutlinedIcon />} onClick={() => fileInput.current?.click()}>
+                    <Button variant="outlined" color="inherit" startIcon={<FileUploadOutlinedIcon />} onClick={() => fileInput.current?.click()}>
                         Import a backup
                     </Button>
                     <input

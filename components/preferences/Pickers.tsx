@@ -1,6 +1,5 @@
 "use client";
 import { Avatar, Box, ButtonBase, Chip, Stack, Typography } from "@mui/material";
-import CheckCircleIcon from "@mui/icons-material/CheckCircle";
 import { GENRES } from "@/common/genre_data";
 import { STREAMING_PROVIDERS } from "@/common/provider_data";
 import { tmdbImage } from "@/lib/images";
@@ -21,10 +20,9 @@ export function GenrePicker({ value, onChange }: { value: GenreKey[]; onChange: 
                         label={g.name}
                         clickable
                         onClick={() => onChange(toggle(value, g.id as GenreKey))}
-                        icon={selected ? <CheckCircleIcon /> : undefined}
                         color={selected ? "primary" : "default"}
-                        variant={selected ? "filled" : "outlined"}
                         aria-pressed={selected}
+                        sx={{ height: 34, px: 0.5, bgcolor: selected ? undefined : "surfaceContainerHigh" }}
                     />
                 );
             })}
@@ -46,15 +44,13 @@ export function PlatformPicker({ value, onChange }: { value: number[]; onChange:
                             flexDirection: "column",
                             gap: 1,
                             p: 1.25,
-                            borderRadius: 3,
-                            border: "2px solid",
-                            borderColor: selected ? "primary.main" : "divider",
-                            bgcolor: selected ? "primary.container" : "transparent",
-                            position: "relative",
+                            borderRadius: 1.5,
+                            border: "1px solid",
+                            borderColor: selected ? "primary.main" : "transparent",
+                            bgcolor: selected ? "primary.container" : "surfaceContainer",
                         }}
                     >
-                        {selected && <CheckCircleIcon color="primary" sx={{ position: "absolute", top: 4, right: 4, fontSize: 18 }} />}
-                        <Avatar variant="rounded" src={tmdbImage(p.logo_path, "w92") ?? undefined} alt="" sx={{ width: 44, height: 44, borderRadius: 2 }}>
+                        <Avatar variant="rounded" src={tmdbImage(p.logo_path, "w92") ?? undefined} alt="" sx={{ width: 40, height: 40, borderRadius: 1 }}>
                             {p.name[0]}
                         </Avatar>
                         <Typography variant="caption" sx={{ fontWeight: 600, lineHeight: 1.2, textAlign: "center" }}>

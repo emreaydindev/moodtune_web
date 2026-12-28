@@ -14,7 +14,6 @@ export type MoodId = "happy" | "cozy" | "sad" | "excited" | "romantic" | "thrill
 export interface Mood {
     id: MoodId;
     label: string;
-    emoji: string;
     blurb: string;
     weights: Record<string, number>;
 }
@@ -22,58 +21,50 @@ export interface Mood {
 export const MOODS: Mood[] = [
     {
         id: "happy",
-        label: "Happy",
-        emoji: "😄",
-        blurb: "Keep the good vibes going",
+        label: "Light",
+        blurb: "Easy, funny, nothing heavy",
         weights: { "35": 3, "10751": 1.5, "16": 1.5, "10402": 1.5, "action-hybrid": 1 },
     },
     {
         id: "cozy",
-        label: "Cozy",
-        emoji: "🛋️",
-        blurb: "Blanket, tea, something gentle",
+        label: "Calm",
+        blurb: "Gentle and warm",
         weights: { "10751": 2.5, "16": 2, "10749": 1.5, "35": 1.5, "9648": 1 },
     },
     {
         id: "sad",
-        label: "Down",
-        emoji: "🌧️",
-        blurb: "Something that understands, or lifts you up",
+        label: "Low",
+        blurb: "Something that understands, or lifts you",
         weights: { "18": 3, "35": 1.5, "16": 1.5, "10402": 1, "10749": 1 },
     },
     {
         id: "excited",
-        label: "Pumped",
-        emoji: "⚡",
-        blurb: "Big, loud, fast",
+        label: "Energetic",
+        blurb: "Fast and loud",
         weights: { "action-hybrid": 3, "sci-fi-hybrid": 2, "53": 1.5, "80": 1 },
     },
     {
         id: "romantic",
         label: "Romantic",
-        emoji: "💘",
-        blurb: "Butterflies included",
+        blurb: "Love stories",
         weights: { "10749": 3, "35": 1.5, "18": 1.5, "10402": 1 },
     },
     {
         id: "thrill",
-        label: "On edge",
-        emoji: "😱",
+        label: "Tense",
         blurb: "Scares and twists",
         weights: { "27": 3, "53": 2.5, "9648": 2, "80": 1 },
     },
     {
         id: "curious",
         label: "Curious",
-        emoji: "🧠",
-        blurb: "Learn something, think about it later",
+        blurb: "Real stories and big ideas",
         weights: { "99": 3, "9648": 1.5, "war-hybrid": 1.5, "sci-fi-hybrid": 1.5, "18": 1 },
     },
     {
         id: "adventurous",
         label: "Adventurous",
-        emoji: "🗺️",
-        blurb: "Take me somewhere else",
+        blurb: "Somewhere far away",
         weights: { "action-hybrid": 2.5, "sci-fi-hybrid": 2.5, "37": 1, "16": 1, "10751": 1 },
     },
 ];
@@ -122,6 +113,7 @@ export interface Recommendation {
     /** Genre keys, best first, with their score. */
     ranked: { key: string; score: number }[];
     topKeys: string[];
+    /** e.g. "for a rainy night and a calm mood"; empty when there is nothing to go on. */
     reason: string;
 }
 
@@ -150,15 +142,12 @@ export function recommend(input: RecommendationInput, take = 3): Recommendation 
         .sort((a, b) => b.score - a.score);
     const topKeys = ranked.slice(0, take).map((r) => r.key);
 
+    // Reads after "Tonight's pick": "for a rainy night and a calm mood".
     const parts: string[] = [];
-    if (input.weather) parts.push(`${conditionWord(input.weather.condition)} ${isNight ? "night" : "day"}`);
-    else parts.push(isNight ? "Late night" : timeOfDay(hour));
-    if (mood) parts.push(`${mood.label.toLowerCase()} mood`);
+    if (input.weather) parts.push(weatherMoment(input.weather, hour));
+    if (mood) parts.push(`a ${mood.label.toLowerCase()} mood`);
     else if (input.favoriteGenres.length) parts.push("your favourite genres");
-
-    const reason = topKeys.length
-        ? `${capitalise(parts.join(" + "))} → ${topKeys.map(genreName).join(", ")}`
-        : "Pick a mood to get suggestions";
+    const reason = parts.length ? `for ${parts.join(" and ")}` : "";
 
     return { ranked, topKeys, reason };
 }
@@ -166,6 +155,20 @@ export function recommend(input: RecommendationInput, take = 3): Recommendation 
 export function genreIdsFor(keys: string[], type: MediaType): number[] {
     const ids = keys.map((k) => tmdbGenreId(k, type)).filter((n): n is number => n !== null);
     return [...new Set(ids)];
+}
+
+/** "a rainy evening", "a clear night": used in row titles. */
+export function weatherMoment(weather: Weather | null, hour = new Date().getHours()): string {
+    const night = weather ? !weather.isDay : hour >= 21 || hour < 6;
+    const part = night ? "night" : timeOfDay(hour);
+    if (!weather) return part === "night" ? "a late night" : `this ${part}`;
+    const word = conditionWord(weather.condition);
+    return `${/^[aeiou]/.test(word) ? "an" : "a"} ${word} ${part}`;
+}
+
+/** Genres for one signal alone, used to build the "for the weather" and "for your mood" rows. */
+export function topGenresFor(input: RecommendationInput, take = 3): string[] {
+    return recommend(input, take).topKeys;
 }
 
 function conditionWord(c: WeatherCondition) {
@@ -176,10 +179,6 @@ function timeOfDay(hour: number) {
     if (hour < 12) return "morning";
     if (hour < 17) return "afternoon";
     return "evening";
-}
-
-function capitalise(s: string) {
-    return s.charAt(0).toUpperCase() + s.slice(1);
 }
 
 export function greeting(hour = new Date().getHours()) {

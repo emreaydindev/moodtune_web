@@ -9,17 +9,16 @@ const ColorModeContext = createContext({ toggleColorMode: () => {} });
 export const useColorMode = () => useContext(ColorModeContext);
 
 export const ThemeContextProvider = ({ children }: { children: React.ReactNode }) => {
-  const [mode, setMode] = useState<'light' | 'dark'>('light');
+  const [mode, setMode] = useState<'light' | 'dark'>('dark');
   const [mounted, setMounted] = useState(false);
 
   // Reading the saved theme has to wait for the browser, so this effect runs once after hydration.
   /* eslint-disable react-hooks/set-state-in-effect */
   useEffect(() => {
     const savedMode = localStorage.getItem('themeMode') as 'light' | 'dark';
-    if (savedMode) {
-      setMode(savedMode);
-    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
-      setMode('dark');
+    // Dark is the default; light only when someone picked it in Settings.
+    if (savedMode === 'light') {
+      setMode('light');
     }
     setMounted(true);
   }, []);

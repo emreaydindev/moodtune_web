@@ -31,11 +31,11 @@ const Footer = () => {
   return (
     <Box component="footer" sx={{ mt: 'auto', bgcolor: 'background.default' }}>
       <Divider />
-      <Box sx={{ py: 10 }}>
+      <Box sx={{ py: 8 }}>
         <Container maxWidth="lg">
           <Grid container spacing={4} justifyContent="space-between">
             <Grid>
-              <Typography variant="h6" sx={{ fontWeight: 800, mb: 2, fontFamily: 'Sora' }}>
+              <Typography variant="h6" sx={{ mb: 2 }}>
                 MoodTune
               </Typography>
               <Typography variant="body2" color="text.secondary" sx={{ maxWidth: 200, mb: 2 }}>
@@ -53,7 +53,7 @@ const Footer = () => {
               <Grid container spacing={4}>
                 {footerData.map((section) => (
                   <Grid key={section.title}>
-                    <Typography variant="subtitle2" sx={{ fontWeight: 700, mb: 2, textTransform: 'uppercase', letterSpacing: 1 }}>
+                    <Typography variant="body2" sx={{ fontWeight: 600, mb: 2 }}>
                       {section.title}
                     </Typography>
                     <Stack spacing={1.5}>
@@ -66,7 +66,7 @@ const Footer = () => {
                           color="text.secondary"
                           sx={{ 
                             fontSize: '0.875rem', 
-                            '&:hover': { color: 'primary.main', transition: '0.2s' } 
+                            '&:hover': { color: 'text.primary' } 
                           }}
                         >
                           {link.title}

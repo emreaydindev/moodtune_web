@@ -19,12 +19,9 @@ export default function Content() {
             <Stack spacing={2.5}>
 
                 <Typography
-                    variant="h3"
-                    sx={{
-                        fontFamily: 'var(--font-dancing-script), cursive',
-                        alignSelf: 'flex-start',
-                        fontWeight: 'bold',
-                    }}
+                    variant="h4"
+                    component="h1"
+                    
                 >
                     Forget Password
                 </Typography>

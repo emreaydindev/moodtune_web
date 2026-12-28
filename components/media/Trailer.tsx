@@ -1,13 +1,13 @@
 "use client";
 import { Box, ButtonBase, Typography } from "@mui/material";
-import PlayCircleFilledRoundedIcon from "@mui/icons-material/PlayCircleFilledRounded";
+import PlayArrowRoundedIcon from "@mui/icons-material/PlayArrowRounded";
 import { useState } from "react";
 
 /** Click-to-load YouTube trailer, so no YouTube scripts or cookies load until someone asks for them. */
 export default function Trailer({ videoKey, title }: { videoKey: string; title: string }) {
     const [playing, setPlaying] = useState(false);
     return (
-        <Box sx={{ position: "relative", aspectRatio: "16 / 9", borderRadius: 3, overflow: "hidden", bgcolor: "#000" }}>
+        <Box sx={{ position: "relative", aspectRatio: "16 / 9", borderRadius: 2, overflow: "hidden", bgcolor: "#000" }}>
             {playing ? (
                 <iframe
                     src={`https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoKey)}?autoplay=1&rel=0`}
@@ -30,9 +30,11 @@ export default function Trailer({ videoKey, title }: { videoKey: string; title: 
                         color: "#fff",
                     }}
                 >
-                    <Box sx={{ position: "absolute", inset: 0, bgcolor: "rgba(0,0,0,0.35)" }} />
-                    <PlayCircleFilledRoundedIcon sx={{ fontSize: 72, position: "relative" }} />
-                    <Typography sx={{ position: "relative", fontWeight: 700 }}>Play trailer</Typography>
+                    <Box sx={{ position: "absolute", inset: 0, bgcolor: "rgba(0,0,0,0.25)" }} />
+                    <Box sx={{ position: "relative", display: "flex", alignItems: "center", gap: 1, px: 2, py: 1, borderRadius: 1, bgcolor: "rgba(12,12,14,0.75)" }}>
+                        <PlayArrowRoundedIcon />
+                        <Typography sx={{ fontWeight: 500, fontSize: 14 }}>Play trailer</Typography>
+                    </Box>
                 </ButtonBase>
             )}
         </Box>

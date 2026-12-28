@@ -1,55 +1,54 @@
 "use client";
 import { Box, ButtonBase, Typography } from "@mui/material";
-import { MOODS, type MoodId } from "@/lib/mood";
+import { getMood, MOODS, type MoodId } from "@/lib/mood";
 
-export default function MoodPicker({ value, onChange }: { value: MoodId | null; onChange: (m: MoodId | null) => void }) {
+/** Moods as plain words. Selecting one again clears it. */
+export default function MoodPicker({
+    value,
+    onChange,
+    columns = 4,
+}: {
+    value: MoodId | null;
+    onChange: (m: MoodId | null) => void;
+    columns?: number;
+}) {
+    const selected = getMood(value);
     return (
-        <Box
-            role="radiogroup"
-            aria-label="How are you feeling?"
-            sx={{
-                display: "grid",
-                gridAutoFlow: { xs: "column", md: "row" },
-                gridAutoColumns: { xs: "112px", md: "unset" },
-                gridTemplateColumns: { md: "repeat(4, 1fr)", xl: "repeat(8, 1fr)" },
-                gap: 1.5,
-                overflowX: { xs: "auto", md: "visible" },
-                pb: { xs: 1, md: 0 },
-            }}
-        >
-            {MOODS.map((m) => {
-                const selected = m.id === value;
-                return (
-                    <ButtonBase
-                        key={m.id}
-                        role="radio"
-                        aria-checked={selected}
-                        onClick={() => onChange(selected ? null : m.id)}
-                        sx={{
-                            flexDirection: "column",
-                            alignItems: "flex-start",
-                            textAlign: "left",
-                            p: 1.5,
-                            borderRadius: 3,
-                            border: "2px solid",
-                            borderColor: selected ? "primary.main" : "divider",
-                            bgcolor: selected ? "primary.container" : "surfaceContainerLow",
-                            transition: "all .15s ease",
-                            "&:hover": { borderColor: "primary.main" },
-                        }}
-                    >
-                        <Typography component="span" sx={{ fontSize: 28, lineHeight: 1 }} aria-hidden>
-                            {m.emoji}
-                        </Typography>
-                        <Typography component="span" sx={{ fontWeight: 700, mt: 1 }}>
+        <Box>
+            <Box
+                role="radiogroup"
+                aria-label="How are you feeling?"
+                sx={{ display: "grid", gridTemplateColumns: { xs: "repeat(4, 1fr)", sm: `repeat(${columns}, 1fr)` }, gap: 0.75 }}
+            >
+                {MOODS.map((m) => {
+                    const active = m.id === value;
+                    return (
+                        <ButtonBase
+                            key={m.id}
+                            role="radio"
+                            aria-checked={active}
+                            title={m.blurb}
+                            onClick={() => onChange(active ? null : m.id)}
+                            sx={{
+                                height: 36,
+                                px: 1,
+                                borderRadius: 1,
+                                fontSize: 13,
+                                fontWeight: 500,
+                                color: active ? "primary.on" : "text.primary",
+                                bgcolor: active ? "primary.main" : "surfaceContainerHigh",
+                                transition: "background-color .15s ease",
+                                "&:hover": { bgcolor: active ? "primary.main" : "surfaceContainerHighest" },
+                            }}
+                        >
                             {m.label}
-                        </Typography>
-                        <Typography component="span" variant="caption" color="text.secondary" sx={{ lineHeight: 1.3 }}>
-                            {m.blurb}
-                        </Typography>
-                    </ButtonBase>
-                );
-            })}
+                        </ButtonBase>
+                    );
+                })}
+            </Box>
+            <Typography variant="caption" color="text.secondary" sx={{ display: "block", mt: 1, minHeight: 20 }}>
+                {selected ? selected.blurb : "Pick how you feel, or leave it to the weather."}
+            </Typography>
         </Box>
     );
 }

@@ -15,27 +15,28 @@ const CONFIG: Record<LibraryList, { on: string; off: string; IconOn: typeof Book
     favorites: { on: "Favourite", off: "Add to favourites", IconOn: FavoriteIcon, IconOff: FavoriteBorderIcon },
 };
 
-/** Full-size buttons for the title page. */
+/** Title page actions: one main button for the watchlist, quieter ones for the rest. */
 export default function LibraryButtons({ media }: { media: MediaSummary }) {
     const lib = useLibrary();
+    const onWatchlist = isInList(lib, "watchlist", media);
+    const watched = isInList(lib, "watched", media);
+    const favourite = isInList(lib, "favorites", media);
     return (
         <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: "wrap" }}>
-            {(Object.keys(CONFIG) as LibraryList[]).map((list) => {
-                const active = isInList(lib, list, media);
-                const { on, off, IconOn, IconOff } = CONFIG[list];
-                return (
-                    <Button
-                        key={list}
-                        variant={active ? "contained" : "outlined"}
-                        startIcon={active ? <IconOn /> : <IconOff />}
-                        onClick={() => toggleInList(list, media)}
-                        aria-pressed={active}
-                        sx={{ fontWeight: 600 }}
-                    >
-                        {active ? on : off}
-                    </Button>
-                );
-            })}
+            <Button
+                variant="contained"
+                startIcon={onWatchlist ? <BookmarkAddedIcon /> : <BookmarkAddOutlinedIcon />}
+                onClick={() => toggleInList("watchlist", media)}
+                aria-pressed={onWatchlist}
+            >
+                {onWatchlist ? "On your watchlist" : "Save to watchlist"}
+            </Button>
+            <Button color="inherit" onClick={() => toggleInList("watched", media)} aria-pressed={watched} startIcon={watched ? <CheckCircleIcon /> : <CheckCircleOutlineIcon />}>
+                {watched ? "Watched" : "Mark watched"}
+            </Button>
+            <Button color="inherit" onClick={() => toggleInList("favorites", media)} aria-pressed={favourite} startIcon={favourite ? <FavoriteIcon /> : <FavoriteBorderIcon />}>
+                Favourite
+            </Button>
         </Stack>
     );
 }
@@ -56,7 +57,7 @@ export function QuickListToggle({ media, list = "watchlist" }: { media: MediaSum
                     e.stopPropagation();
                     toggleInList(list, media);
                 }}
-                sx={{ bgcolor: "rgba(0,0,0,0.55)", color: "#fff", "&:hover": { bgcolor: "rgba(0,0,0,0.75)" } }}
+                sx={{ borderRadius: 1, p: 0.5, bgcolor: "rgba(12,12,14,0.72)", color: "#fff", "&:hover": { bgcolor: "rgba(12,12,14,0.9)" } }}
             >
                 {active ? <IconOn fontSize="small" /> : <IconOff fontSize="small" />}
             </IconButton>

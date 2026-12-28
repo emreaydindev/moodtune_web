@@ -1,5 +1,5 @@
 "use client";
-import { Avatar, Box, Chip, Link as MuiLink, Stack, Tooltip, Typography } from "@mui/material";
+import { Avatar, Box, Link as MuiLink, Stack, Tooltip, Typography } from "@mui/material";
 import { tmdbImage } from "@/lib/images";
 import { useHydrated, usePreferences } from "@/lib/store";
 import type { RegionProviders, WatchProvider } from "@/lib/types";
@@ -23,12 +23,15 @@ export default function WhereToWatch({ providers }: { providers: Record<string, 
 
     return (
         <Box>
-            <Typography variant="h6" sx={{ fontWeight: 800, mb: 1 }}>
-                Where to watch <Chip size="small" label={region} sx={{ ml: 0.5 }} />
+            <Typography variant="h6" component="h2">
+                Where to watch
+            </Typography>
+            <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
+                In {region}. Change your country in Settings.
             </Typography>
             {!entry || KINDS.every((k) => !entry[k.key]?.length) ? (
                 <Typography color="text.secondary" variant="body2">
-                    No streaming options listed for {region} yet. You can change your region in Settings.
+                    No streaming options are listed here yet.
                 </Typography>
             ) : (
                 <Stack spacing={1.5}>
@@ -45,11 +48,12 @@ export default function WhereToWatch({ providers }: { providers: Record<string, 
                                             src={tmdbImage(p.logoPath, "w92") ?? undefined}
                                             alt={p.name}
                                             sx={{
-                                                width: 44,
-                                                height: 44,
-                                                borderRadius: 2,
-                                                outline: mine.has(p.id) ? "3px solid" : "none",
-                                                outlineColor: "secondary.main",
+                                                width: 40,
+                                                height: 40,
+                                                borderRadius: 1,
+                                                outline: mine.has(p.id) ? "2px solid" : "none",
+                                                outlineOffset: 2,
+                                                outlineColor: "primary.main",
                                             }}
                                         >
                                             {p.name[0]}

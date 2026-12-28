@@ -1,6 +1,5 @@
 "use client";
-import { Badge, Box, Button, MenuItem, Stack, Tab, Tabs, TextField, Typography } from "@mui/material";
-import CasinoOutlinedIcon from "@mui/icons-material/CasinoOutlined";
+import { Box, Button, MenuItem, Stack, Tab, Tabs, TextField, Typography } from "@mui/material";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
@@ -12,9 +11,9 @@ type Sort = "recent" | "title" | "rating" | "year";
 type TypeFilter = "all" | "movie" | "tv";
 
 const TABS: { value: LibraryList; label: string; empty: string }[] = [
-    { value: "watchlist", label: "Watchlist", empty: "Save titles with the bookmark on any poster and they'll wait for you here." },
-    { value: "watched", label: "Watched", empty: "Mark titles as watched on their page to keep a diary of what you've seen." },
-    { value: "favorites", label: "Favourites", empty: "Heart the titles you love. They help MoodTune learn your taste." },
+    { value: "watchlist", label: "Watchlist", empty: "Titles you save from any poster show up here." },
+    { value: "watched", label: "Watched", empty: "Titles you mark as watched show up here." },
+    { value: "favorites", label: "Favourites", empty: "Titles you mark as favourite show up here." },
 ];
 
 export default function LibraryContent() {
@@ -42,30 +41,43 @@ export default function LibraryContent() {
     const current = TABS.find((t) => t.value === tab)!;
 
     return (
-        <Stack spacing={3}>
+        <Stack spacing={4} sx={{ pt: 2 }}>
             <Stack direction={{ xs: "column", sm: "row" }} spacing={2} sx={{ justifyContent: "space-between", alignItems: { sm: "flex-end" } }}>
                 <Box>
-                    <Typography variant="h4" component="h1" sx={{ fontFamily: "Sora", fontWeight: 800 }}>
-                        Your library
+                    <Typography variant="h4" component="h1">
+                        Library
                     </Typography>
-                    <Typography color="text.secondary">Saved in this browser. Export it anytime from Settings.</Typography>
+                    <Typography color="text.secondary" sx={{ mt: 0.5 }}>
+                        Saved in this browser. You can export it from Settings.
+                    </Typography>
                 </Box>
                 {tab === "watchlist" && items.length > 1 && (
-                    <Button variant="contained" startIcon={<CasinoOutlinedIcon />} onClick={surprise}>
-                        Surprise me
+                    <Button variant="outlined" color="inherit" onClick={surprise}>
+                        Pick one for me
                     </Button>
                 )}
             </Stack>
 
-            <Tabs value={tab} onChange={(_e, v: LibraryList) => setTab(v)} variant="scrollable" allowScrollButtonsMobile>
+            <Tabs
+                value={tab}
+                onChange={(_e, v: LibraryList) => setTab(v)}
+                variant="scrollable"
+                allowScrollButtonsMobile
+                sx={{ borderBottom: "1px solid", borderColor: "divider", minHeight: 40, "& .MuiTab-root": { minHeight: 40 } }}
+            >
                 {TABS.map((t) => (
                     <Tab
                         key={t.value}
                         value={t.value}
                         label={
-                            <Badge color="primary" badgeContent={hydrated ? library[t.value].length : 0} max={999} sx={{ pr: 2 }}>
+                            <span>
                                 {t.label}
-                            </Badge>
+                                {hydrated && library[t.value].length > 0 && (
+                                    <Box component="span" sx={{ color: "text.secondary", ml: 0.75 }}>
+                                        {library[t.value].length}
+                                    </Box>
+                                )}
+                            </span>
                         }
                     />
                 ))}
@@ -90,9 +102,9 @@ export default function LibraryContent() {
                 loading={!hydrated}
                 skeletons={6}
                 empty={
-                    <Stack spacing={2} sx={{ alignItems: "center" }}>
+                    <Stack spacing={2} sx={{ alignItems: "flex-start", maxWidth: 420 }}>
                         <Typography>{current.empty}</Typography>
-                        <Button variant="outlined" component={Link} href="/browse">
+                        <Button variant="outlined" color="inherit" component={Link} href="/browse">
                             Find something to watch
                         </Button>
                     </Stack>

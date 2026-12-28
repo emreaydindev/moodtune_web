@@ -1,6 +1,6 @@
 "use client";
 
-import { Alert, Button, Container, Stack, Typography, useTheme } from "@mui/material";
+import { Button, Container, Stack, Typography, useTheme } from "@mui/material";
 import Link from "next/link";
 import AuthNavigatorLink from "../components/AuthNavigatorLink";
 import { useHydrated, usePreferences } from "@/lib/store";
@@ -21,33 +21,26 @@ export default function Page() {
     <Container maxWidth="xs" disableGutters>
       <Stack spacing={2.5} sx={{ maxWidth: '321px', minWidth: { xs: '214px', sm: '267px', md: '321px' } }}>
 
-        <Typography
-          variant="h3"
-          sx={{
-            fontFamily: 'var(--font-dancing-script), cursive',
-            alignSelf: 'flex-start',
-            fontWeight: 'bold',
-          }}
-        >
+        <Typography variant="h4" component="h1">
           {returning ? `Welcome back${prefs.name ? `, ${prefs.name.split(" ")[0]}` : ""}` : "Sign In"}
         </Typography>
 
-        <Alert severity="info">
-          Accounts are coming soon. Until then, MoodTune keeps your taste, watchlist and settings in this browser, no password needed.
-        </Alert>
+        <Typography variant="body2" color="text.secondary">
+          Accounts are coming later. Until then, MoodTune keeps your taste, watchlist and settings in this browser, so there is nothing to sign in to.
+        </Typography>
 
         <Button
           variant="contained"
           fullWidth
           component={Link}
           href={returning ? "/browse" : "/register"}
-          sx={{ fontWeight: 'bold', py: 1.3, fontSize: '1rem' }}
+          sx={{ py: 1.1 }}
         >
           {returning ? "Continue" : "Get started"}
         </Button>
 
         {!returning && (
-          <Button variant="outlined" fullWidth component={Link} href="/browse" sx={{ fontWeight: 'bold', py: 1.3, fontSize: '1rem' }}>
+          <Button variant="outlined" color="inherit" fullWidth component={Link} href="/browse" sx={{ py: 1.1 }}>
             Just browse
           </Button>
         )}

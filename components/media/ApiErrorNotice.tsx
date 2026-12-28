@@ -5,7 +5,7 @@ import type { ApiError } from "@/lib/types";
 export default function ApiErrorNotice({ error }: { error: ApiError }) {
     if (error.code === "missing_key") {
         return (
-            <Alert severity="warning" sx={{ borderRadius: 3 }}>
+            <Alert severity="warning">
                 <AlertTitle>Movie data isn&apos;t connected yet</AlertTitle>
                 Add a free TMDB key as <code>TMDB_API_KEY</code> in <code>.env.local</code> (or in your hosting
                 settings) and restart the app. The README explains how to get one.
@@ -13,7 +13,7 @@ export default function ApiErrorNotice({ error }: { error: ApiError }) {
         );
     }
     return (
-        <Alert severity="error" sx={{ borderRadius: 3 }}>
+        <Alert severity="error">
             Couldn&apos;t load titles right now. {error.error}
         </Alert>
     );

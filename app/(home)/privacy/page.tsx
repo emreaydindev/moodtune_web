@@ -32,7 +32,7 @@ const SECTIONS: { title: string; body: string }[] = [
 export default function Page() {
     return (
         <Container maxWidth="md" sx={{ py: { xs: 6, md: 10 } }}>
-            <Typography variant="h3" component="h1" sx={{ fontFamily: "Sora", fontWeight: 800, mb: 1 }}>
+            <Typography variant="h3" component="h1" sx={{ mb: 1 }}>
                 Privacy
             </Typography>
             <Typography color="text.secondary" sx={{ mb: 5 }}>
@@ -41,7 +41,7 @@ export default function Page() {
             <Stack spacing={4}>
                 {SECTIONS.map((s) => (
                     <section key={s.title}>
-                        <Typography variant="h6" component="h2" sx={{ fontWeight: 800, mb: 1 }}>
+                        <Typography variant="h6" component="h2" sx={{ mb: 1 }}>
                             {s.title}
                         </Typography>
                         <Typography color="text.secondary" sx={{ lineHeight: 1.8 }}>

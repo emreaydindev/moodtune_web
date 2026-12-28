@@ -3,6 +3,7 @@ import "../globals.css";
 import ThemeRegistry from "@/components/ThemeRegistery";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { fontVariables } from "@/lib/fonts";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_TAGLINE, SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -30,7 +31,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" className={fontVariables}>
       <body>
         <ThemeRegistry>
           <Navbar />

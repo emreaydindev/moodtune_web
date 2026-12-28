@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { cache } from "react";
-import { Avatar, Box, Chip, Stack, Typography } from "@mui/material";
-import StarRoundedIcon from "@mui/icons-material/StarRounded";
+import { Avatar, Box, Stack, Typography } from "@mui/material";
 import Image from "next/image";
 import LibraryButtons from "@/components/media/LibraryButtons";
 import WhereToWatch from "@/components/media/WhereToWatch";
@@ -74,46 +73,33 @@ export default async function Page({ params }: Props) {
     const poster = tmdbImage(d.posterPath, "w500");
     const runtime = formatRuntime(d);
 
+    const meta = [
+        d.year,
+        d.type === "tv" ? "Series" : "Movie",
+        runtime,
+        d.genres.slice(0, 3).map((g) => g.name).join(", ") || null,
+        d.voteCount > 0 ? `${d.rating.toFixed(1)}/10 from ${d.voteCount.toLocaleString("en")} votes` : null,
+    ].filter(Boolean);
+
     return (
-        <Stack spacing={4}>
-            <Box sx={{ position: "relative", borderRadius: 4, overflow: "hidden", color: "#fff", bgcolor: "#111" }}>
-                {backdrop && <Image src={backdrop} alt="" fill unoptimized priority sizes="100vw" style={{ objectFit: "cover", opacity: 0.45 }} />}
-                <Box sx={{ position: "absolute", inset: 0, background: "linear-gradient(90deg, rgba(0,0,0,.85) 0%, rgba(0,0,0,.4) 100%)" }} />
-                <Stack direction={{ xs: "column", md: "row" }} spacing={4} sx={{ position: "relative", p: { xs: 2.5, md: 5 }, alignItems: { md: "flex-end" } }}>
+        <Stack spacing={6} sx={{ pt: 2 }}>
+            <Box sx={{ position: "relative", borderRadius: 2, overflow: "hidden", color: "#F4F2EE", bgcolor: "#141416" }}>
+                {backdrop && <Image src={backdrop} alt="" fill unoptimized priority sizes="100vw" style={{ objectFit: "cover", objectPosition: "center 20%" }} />}
+                <Box sx={{ position: "absolute", inset: 0, background: "linear-gradient(90deg, rgba(14,14,16,.95) 0%, rgba(14,14,16,.82) 45%, rgba(14,14,16,.35) 100%)" }} />
+                <Stack direction={{ xs: "column", md: "row" }} spacing={5} sx={{ position: "relative", p: { xs: 3, md: 6 }, alignItems: { md: "flex-end" } }}>
                     {poster && (
-                        <Box sx={{ position: "relative", width: { xs: 140, md: 220 }, aspectRatio: "2 / 3", borderRadius: 3, overflow: "hidden", flexShrink: 0, boxShadow: 8 }}>
-                            <Image src={poster} alt={`${d.title} poster`} fill unoptimized sizes="220px" style={{ objectFit: "cover" }} />
+                        <Box sx={{ position: "relative", width: { xs: 120, md: 200 }, aspectRatio: "2 / 3", borderRadius: 1, overflow: "hidden", flexShrink: 0 }}>
+                            <Image src={poster} alt={`${d.title} poster`} fill unoptimized sizes="200px" style={{ objectFit: "cover" }} />
                         </Box>
                     )}
-                    <Stack spacing={1.5} sx={{ maxWidth: 760 }}>
-                        <Typography variant="overline" sx={{ letterSpacing: 2, fontWeight: 700, opacity: 0.85 }}>
-                            {d.type === "tv" ? "Series" : "Movie"}
-                        </Typography>
-                        <Typography variant="h3" component="h1" sx={{ fontFamily: "Sora", fontWeight: 800, fontSize: { xs: 28, md: 44 } }}>
+                    <Stack spacing={1.5} sx={{ maxWidth: 720 }}>
+                        <Typography variant="h3" component="h1" sx={{ fontSize: { xs: 30, md: 44 } }}>
                             {d.title}
-                            {d.year && (
-                                <Box component="span" sx={{ fontWeight: 400, opacity: 0.7 }}>
-                                    {" "}
-                                    ({d.year})
-                                </Box>
-                            )}
                         </Typography>
-                        {d.tagline && <Typography sx={{ fontStyle: "italic", opacity: 0.85 }}>{d.tagline}</Typography>}
-                        <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: "wrap", alignItems: "center" }}>
-                            {d.voteCount > 0 && (
-                                <Chip
-                                    icon={<StarRoundedIcon sx={{ color: "#f5c518 !important" }} />}
-                                    label={`${d.rating.toFixed(1)} · ${d.voteCount.toLocaleString("en")} votes`}
-                                    sx={{ bgcolor: "rgba(255,255,255,.15)", color: "#fff" }}
-                                />
-                            )}
-                            {runtime && <Chip label={runtime} sx={{ bgcolor: "rgba(255,255,255,.15)", color: "#fff" }} />}
-                            {d.genres.map((g) => (
-                                <Chip key={g.id} label={g.name} variant="outlined" sx={{ color: "#fff", borderColor: "rgba(255,255,255,.4)" }} />
-                            ))}
-                        </Stack>
-                        <Typography sx={{ opacity: 0.9, lineHeight: 1.7 }}>{d.overview || "No overview yet."}</Typography>
-                        <Box sx={{ pt: 1, "& .MuiButton-outlined": { color: "#fff", borderColor: "rgba(255,255,255,.5)" } }}>
+                        <Typography sx={{ fontSize: 14, opacity: 0.75 }}>{meta.join("  ·  ")}</Typography>
+                        {d.tagline && <Typography sx={{ opacity: 0.85 }}>{d.tagline}</Typography>}
+                        <Typography sx={{ opacity: 0.88, lineHeight: 1.7, fontSize: 15 }}>{d.overview || "No overview yet."}</Typography>
+                        <Box sx={{ pt: 1.5, "& .MuiButton-containedPrimary": { bgcolor: "#F4F2EE", color: "#141416", "&:hover": { bgcolor: "#fff" } }, "& .MuiButton-colorInherit": { color: "#F4F2EE" } }}>
                             <LibraryButtons media={summary} />
                         </Box>
                     </Stack>
@@ -127,16 +113,16 @@ export default async function Page({ params }: Props) {
 
             {d.cast.length > 0 && (
                 <Box>
-                    <Typography variant="h6" sx={{ fontWeight: 800, mb: 2 }}>
+                    <Typography variant="h6" component="h2" sx={{ mb: 2 }}>
                         Cast
                     </Typography>
-                    <Box sx={{ display: "grid", gridAutoFlow: "column", gridAutoColumns: "108px", gap: 2, overflowX: "auto", pb: 1 }}>
+                    <Box className="scroll-row" sx={{ display: "grid", gridAutoFlow: "column", gridAutoColumns: "104px", gap: 2, overflowX: "auto" }}>
                         {d.cast.map((c) => (
-                            <Stack key={c.id} spacing={1} sx={{ alignItems: "center", textAlign: "center" }}>
-                                <Avatar src={tmdbImage(c.profilePath, "w185") ?? undefined} alt={c.name} sx={{ width: 84, height: 84 }}>
+                            <Stack key={c.id} spacing={0.75}>
+                                <Avatar variant="rounded" src={tmdbImage(c.profilePath, "w185") ?? undefined} alt={c.name} sx={{ width: 104, height: 130, borderRadius: 1, bgcolor: "surfaceContainerHigh", color: "text.secondary" }}>
                                     {c.name[0]}
                                 </Avatar>
-                                <Typography variant="body2" sx={{ fontWeight: 700, lineHeight: 1.2 }}>
+                                <Typography variant="body2" sx={{ fontWeight: 500, lineHeight: 1.25 }}>
                                     {c.name}
                                 </Typography>
                                 <Typography variant="caption" color="text.secondary" sx={{ lineHeight: 1.2 }}>
@@ -148,14 +134,7 @@ export default async function Page({ params }: Props) {
                 </Box>
             )}
 
-            {d.similar.length > 0 && (
-                <Box>
-                    <Typography variant="h6" sx={{ fontWeight: 800, mb: 2 }}>
-                        More like this
-                    </Typography>
-                    <MediaRow items={d.similar} />
-                </Box>
-            )}
+            <MediaRow title="More like this" items={d.similar} />
         </Stack>
     );
 }

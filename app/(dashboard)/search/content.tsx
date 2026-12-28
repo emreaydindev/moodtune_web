@@ -42,8 +42,8 @@ export default function SearchContent() {
     }, [q, page]);
 
     return (
-        <Stack spacing={3}>
-            <Typography variant="h4" component="h1" sx={{ fontFamily: "Sora", fontWeight: 800 }}>
+        <Stack spacing={4} sx={{ pt: 2 }}>
+            <Typography variant="h4" component="h1">
                 {q ? <>Results for “{q}”</> : "Search"}
             </Typography>
             {q ? (

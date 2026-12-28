@@ -6,6 +6,8 @@ export interface RegisterState {
     favoriteGenres: GenreKey[];
     favoritePlatforms: number[];
     location: { lat: number | null; lng: number | null };
+    locationLabel?: string;
+    countryCode?: string;
 }
 
 export interface StepProps {

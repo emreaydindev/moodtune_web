@@ -1,6 +1,5 @@
 "use client";
 import { Avatar, Box, Button, Chip, Stack, Typography } from "@mui/material";
-import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
 import Link from "next/link";
 import { useMemo } from "react";
 import { MediaRow } from "@/components/media/MediaGrid";
@@ -10,8 +9,8 @@ import { useHydrated, useLibrary, usePreferences } from "@/lib/store";
 
 function Stat({ label, value }: { label: string; value: number | string }) {
     return (
-        <Box sx={{ p: 2, borderRadius: 3, bgcolor: "surfaceContainerHigh", minWidth: 120, flex: 1 }}>
-            <Typography sx={{ fontSize: 28, fontWeight: 800, fontFamily: "Sora" }}>{value}</Typography>
+        <Box sx={{ p: 2, borderRadius: 1.5, bgcolor: "surfaceContainer", minWidth: 120, flex: 1 }}>
+            <Typography sx={{ fontSize: 26, fontWeight: 600, fontFamily: "var(--font-sora), Sora, sans-serif", letterSpacing: "-0.02em" }}>{value}</Typography>
             <Typography variant="body2" color="text.secondary">
                 {label}
             </Typography>
@@ -43,19 +42,19 @@ export default function ProfileContent() {
     const mood = getMood(prefs.lastMood);
 
     return (
-        <Stack spacing={4} sx={{ maxWidth: 1000 }}>
+        <Stack spacing={5} sx={{ maxWidth: 1000, pt: 2 }}>
             <Stack direction={{ xs: "column", sm: "row" }} spacing={3} sx={{ alignItems: { sm: "center" } }}>
-                <Avatar sx={{ width: 88, height: 88, fontSize: 36, bgcolor: "primary.main", color: "primary.on" }}>{name[0]?.toUpperCase()}</Avatar>
+                <Avatar sx={{ width: 72, height: 72, fontSize: 28, bgcolor: "surfaceContainerHighest", color: "text.primary" }}>{name[0]?.toUpperCase()}</Avatar>
                 <Box sx={{ flexGrow: 1 }}>
-                    <Typography variant="h4" component="h1" sx={{ fontFamily: "Sora", fontWeight: 800 }}>
+                    <Typography variant="h4" component="h1">
                         {name}
                     </Typography>
                     <Typography color="text.secondary">
-                        {mood ? `Last feeling ${mood.label.toLowerCase()} ${mood.emoji}` : "Guest profile, saved in this browser"}
+                        {mood ? `Last feeling ${mood.label.toLowerCase()}` : "Guest profile, saved in this browser"}
                         {prefs.location?.label ? ` · ${prefs.location.label}` : ""}
                     </Typography>
                 </Box>
-                <Button variant="outlined" startIcon={<EditOutlinedIcon />} component={Link} href="/settings">
+                <Button variant="outlined" color="inherit" component={Link} href="/settings">
                     Edit preferences
                 </Button>
             </Stack>
@@ -68,13 +67,13 @@ export default function ProfileContent() {
             </Stack>
 
             <Box>
-                <Typography variant="h6" sx={{ fontWeight: 800, mb: 1 }}>
+                <Typography variant="h6" sx={{ mb: 1 }}>
                     Favourite genres
                 </Typography>
                 {prefs.favoriteGenres.length ? (
                     <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: "wrap" }}>
                         {prefs.favoriteGenres.map((g) => (
-                            <Chip key={String(g)} label={genreName(g)} color="primary" variant="outlined" />
+                            <Chip key={String(g)} label={genreName(g)} />
                         ))}
                     </Stack>
                 ) : (
@@ -83,7 +82,7 @@ export default function ProfileContent() {
             </Box>
 
             <Box>
-                <Typography variant="h6" sx={{ fontWeight: 800, mb: 1 }}>
+                <Typography variant="h6" sx={{ mb: 1 }}>
                     Streaming services
                 </Typography>
                 {platforms.length ? (
@@ -97,14 +96,7 @@ export default function ProfileContent() {
                 )}
             </Box>
 
-            {library.favorites.length > 0 && (
-                <Box>
-                    <Typography variant="h6" sx={{ fontWeight: 800, mb: 2 }}>
-                        Your favourites
-                    </Typography>
-                    <MediaRow items={library.favorites.slice(0, 12)} />
-                </Box>
-            )}
+            <MediaRow title="Your favourites" items={library.favorites.slice(0, 20)} />
         </Stack>
     );
 }

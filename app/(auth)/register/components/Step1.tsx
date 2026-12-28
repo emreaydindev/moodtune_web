@@ -1,6 +1,7 @@
 import type { RegisterState, StepProps } from "../types";
-import { Alert, Button, Stack, Theme, Typography } from "@mui/material";
+import { Alert, Button, Stack, Theme } from "@mui/material";
 import { SigningInput } from "../../components/SigningInput";
+import StepHeader from "../../components/StepHeader";
 import { useCallback, useState } from "react";
 
 export default function Step1({ 
@@ -35,21 +36,8 @@ export default function Step1({
     }
 
     return (
-        <Stack spacing={2.5}>
-            <Typography
-                variant="h3"
-                sx={{
-                    fontFamily: 'var(--font-dancing-script), cursive',
-                    alignSelf: 'flex-start',
-                    fontWeight: 'bold',
-                }}
-            >
-                Sign Up
-            </Typography>
-
-            <Alert severity="info" sx={{ maxWidth: '321px' }}>
-                Accounts are coming soon. For now, your answers are saved in this browser.
-            </Alert>
+        <Stack spacing={3} sx={{ width: '100%' }}>
+            <StepHeader step={1} title="Set up MoodTune" hint="No account needed yet. Your answers stay in this browser." />
 
 
             <Stack
@@ -58,8 +46,6 @@ export default function Step1({
                 spacing={2}
                 sx={{
                     width: '100%',
-                    maxWidth: '321px',
-                    minWidth: { xs: '214px', sm: '267px', md: '321px' },
                     alignItems: 'stretch'
                 }}
             >
@@ -88,7 +74,7 @@ export default function Step1({
                     variant="contained"
                     fullWidth
                     type="submit"
-                    sx={{ fontWeight: 'bold', py: 1.3, fontSize: '1rem' }}
+                    sx={{ py: 1.1 }}
                 >
                     Continue
                 </Button>

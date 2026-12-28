@@ -25,19 +25,51 @@ export function conditionFromCode(code: number): WeatherCondition {
     return "cloudy";
 }
 
-export const CONDITION_LABELS: Record<WeatherCondition, { label: string; emoji: string }> = {
-    clear: { label: "Clear", emoji: "☀️" },
-    cloudy: { label: "Cloudy", emoji: "☁️" },
-    fog: { label: "Foggy", emoji: "🌫️" },
-    drizzle: { label: "Drizzle", emoji: "🌦️" },
-    rain: { label: "Rainy", emoji: "🌧️" },
-    snow: { label: "Snowy", emoji: "❄️" },
-    storm: { label: "Stormy", emoji: "⛈️" },
+export const CONDITION_LABELS: Record<WeatherCondition, { label: string }> = {
+    clear: { label: "Clear" },
+    cloudy: { label: "Cloudy" },
+    fog: { label: "Fog" },
+    drizzle: { label: "Drizzle" },
+    rain: { label: "Rain" },
+    snow: { label: "Snow" },
+    storm: { label: "Thunderstorm" },
 };
 
-export function conditionEmoji(w: Weather) {
-    if (w.condition === "clear" && !w.isDay) return "🌙";
-    return CONDITION_LABELS[w.condition].emoji;
+/** Plain-words description from the exact WMO code, e.g. "Partly cloudy". */
+export function describeWeather(w: Weather): string {
+    switch (w.code) {
+        case 0:
+            return w.isDay ? "Clear" : "Clear night";
+        case 1:
+            return "Mostly clear";
+        case 2:
+            return "Partly cloudy";
+        case 3:
+            return "Overcast";
+        case 80:
+        case 81:
+        case 82:
+            return "Showers";
+        case 85:
+        case 86:
+            return "Snow showers";
+        default:
+            return CONDITION_LABELS[w.condition].label;
+    }
+}
+
+/**
+ * The one place weather adds colour: a tint laid over the top pick's backdrop.
+ * Values are rgb triplets so callers can set their own opacity.
+ */
+export function weatherTint(w: Weather | null): string {
+    if (!w) return "40, 40, 46";
+    if (w.condition === "clear") return w.isDay ? "176, 108, 52" : "30, 42, 82";
+    if (w.condition === "cloudy") return "62, 72, 86";
+    if (w.condition === "fog") return "88, 90, 94";
+    if (w.condition === "drizzle" || w.condition === "rain") return "38, 64, 92";
+    if (w.condition === "snow") return "96, 118, 140";
+    return "52, 38, 78";
 }
 
 export async function fetchWeather(lat: number, lng: number, signal?: AbortSignal): Promise<Weather> {

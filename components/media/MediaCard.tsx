@@ -1,13 +1,12 @@
 "use client";
-import { Box, Chip, Skeleton, Typography } from "@mui/material";
-import StarRoundedIcon from "@mui/icons-material/StarRounded";
-import MovieOutlinedIcon from "@mui/icons-material/MovieOutlined";
+import { Box, Skeleton, Typography } from "@mui/material";
 import Image from "next/image";
 import Link from "next/link";
 import { tmdbImage, titleHref } from "@/lib/images";
 import type { MediaSummary } from "@/lib/types";
 import { QuickListToggle } from "./LibraryButtons";
 
+/** Poster, title and year. The save button appears on hover (always on touch screens). */
 export default function MediaCard({ media, priority = false }: { media: MediaSummary; priority?: boolean }) {
     const poster = tmdbImage(media.posterPath, "w342");
     return (
@@ -18,21 +17,15 @@ export default function MediaCard({ media, priority = false }: { media: MediaSum
                 display: "block",
                 textDecoration: "none",
                 color: "text.primary",
-                borderRadius: 3,
-                outlineOffset: 2,
-                "&:hover .poster": { transform: "translateY(-4px)", boxShadow: 6 },
+                "& .save": { opacity: 0, transition: "opacity .15s ease" },
+                "&:hover .save, &:focus-visible .save, & .save:focus-within": { opacity: 1 },
+                "@media (hover: none)": { "& .save": { opacity: 1 } },
+                "&:hover .poster img": { filter: "brightness(1.08)" },
             }}
         >
             <Box
                 className="poster"
-                sx={{
-                    position: "relative",
-                    aspectRatio: "2 / 3",
-                    borderRadius: 3,
-                    overflow: "hidden",
-                    bgcolor: "surfaceContainerHigh",
-                    transition: "transform .2s ease, box-shadow .2s ease",
-                }}
+                sx={{ position: "relative", aspectRatio: "2 / 3", borderRadius: 1, overflow: "hidden", bgcolor: "surfaceContainerHigh" }}
             >
                 {poster ? (
                     <Image
@@ -41,35 +34,25 @@ export default function MediaCard({ media, priority = false }: { media: MediaSum
                         fill
                         unoptimized
                         priority={priority}
-                        sizes="(max-width: 640px) 45vw, 200px"
-                        style={{ objectFit: "cover" }}
+                        sizes="(max-width: 640px) 45vw, 180px"
+                        style={{ objectFit: "cover", transition: "filter .2s ease" }}
                     />
                 ) : (
-                    <Box sx={{ position: "absolute", inset: 0, display: "grid", placeItems: "center", color: "text.secondary", p: 2, textAlign: "center" }}>
-                        <MovieOutlinedIcon fontSize="large" />
+                    <Box sx={{ position: "absolute", inset: 0, display: "flex", alignItems: "flex-end", p: 1.5 }}>
+                        <Typography variant="body2" color="text.secondary" sx={{ fontWeight: 500 }}>
+                            {media.title}
+                        </Typography>
                     </Box>
                 )}
-                <Box sx={{ position: "absolute", top: 8, right: 8 }}>
+                <Box className="save" sx={{ position: "absolute", top: 6, right: 6 }}>
                     <QuickListToggle media={media} />
                 </Box>
-                <Chip
-                    size="small"
-                    label={media.type === "tv" ? "Series" : "Movie"}
-                    sx={{ position: "absolute", bottom: 8, left: 8, bgcolor: "rgba(0,0,0,0.6)", color: "#fff", fontWeight: 600 }}
-                />
             </Box>
-            <Typography variant="body2" sx={{ fontWeight: 700, mt: 1 }} noWrap title={media.title}>
+            <Typography variant="body2" sx={{ fontWeight: 500, mt: 1, lineHeight: 1.3 }} noWrap title={media.title}>
                 {media.title}
             </Typography>
-            <Typography variant="caption" color="text.secondary" sx={{ display: "flex", alignItems: "center", gap: 0.5 }}>
-                {media.year ?? "TBA"}
-                {media.voteCount > 0 && (
-                    <>
-                        <span aria-hidden>·</span>
-                        <StarRoundedIcon sx={{ fontSize: 14, color: "#f5c518" }} />
-                        {media.rating.toFixed(1)}
-                    </>
-                )}
+            <Typography variant="caption" color="text.secondary">
+                {media.year ?? "Coming soon"}
             </Typography>
         </Box>
     );
@@ -78,9 +61,9 @@ export default function MediaCard({ media, priority = false }: { media: MediaSum
 export function MediaCardSkeleton() {
     return (
         <Box>
-            <Skeleton variant="rounded" sx={{ aspectRatio: "2 / 3", height: "auto", borderRadius: 3 }} />
-            <Skeleton width="80%" sx={{ mt: 1 }} />
-            <Skeleton width="40%" />
+            <Skeleton variant="rounded" sx={{ aspectRatio: "2 / 3", height: "auto", borderRadius: 1 }} />
+            <Skeleton width="75%" sx={{ mt: 1 }} />
+            <Skeleton width="30%" />
         </Box>
     );
 }
