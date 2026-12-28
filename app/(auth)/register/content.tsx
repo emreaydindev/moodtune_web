@@ -16,7 +16,6 @@ export default function Content() {
     const [userData, setUserData] = useState({
         "name": "",
         "email": "",
-        "password": "",
         "favoriteGenres": [],
         "favoritePlatforms": [],
         "location": {

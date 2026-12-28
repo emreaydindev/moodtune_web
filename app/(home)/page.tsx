@@ -136,8 +136,8 @@ export default function Page() {
           <Grid container spacing={4} justifyContent="center" >
             {[
               { step: "1", title: "Share your location", desc: "We check the weather where you are right now." },
-              { step: "2", title: "Analyze your mood", desc: "Weather patterns tell us what mood you might be in." },
-              { step: "3", title: "Get recommendations", desc: "We suggest shows and films that match your mood." }
+              { step: "2", title: "Pick your mood", desc: "Tell us how you feel, or let the weather set the tone." },
+              { step: "3", title: "Get recommendations", desc: "We suggest shows and films that match, on the services you already pay for." }
             ].map((item, index) => (
               <Grid size={(isMobile ? 10 : isTablet ? 5 : 4)} key={index}>
                 <Card sx={{ borderRadius: 4, height: '100%', boxShadow: 'none', border: '1px solid rgba(0,0,0,0.05)' }}>
@@ -167,7 +167,7 @@ export default function Page() {
             m: { xs: 3 }
           }}>
             <Typography variant={isMobile || isTablet ? "h4" : "h3"} sx={{ fontWeight: 800, mb: 2, fontFamily: 'Sora' }}>Ready to get started?</Typography>
-            <Typography variant={isMobile ? "body1" : "h6"} sx={{ mb: 4, opacity: 0.9, fontWeight: 300 }}>Join thousands discovering what to watch based on their weather and mood.</Typography>
+            <Typography variant={isMobile ? "body1" : "h6"} sx={{ mb: 4, opacity: 0.9, fontWeight: 300 }}>Find something to watch for your weather and mood in under a minute. No account needed.</Typography>
             <Button variant="contained" size="large" sx={{ bgcolor: 'black', color: 'white', borderRadius: '12px', px: 6, py: 2, '&:hover': { bgcolor: 'rgba(0,0,0,0.8)' } }}>
               Sign up
             </Button>

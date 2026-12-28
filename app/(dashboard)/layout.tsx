@@ -3,12 +3,15 @@ import "../globals.css";
 import ThemeRegistry from "@/components/ThemeRegistery";
 import Navigation from "./components/Navigation";
 import Header from "./components/Header";
+import { SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
     template: "%s | MoodTune",
     default: "Dashboard | MoodTune",
   },
+  description: "Movies and series picked for your mood and the weather outside.",
 };
 
 export default function RootLayout({
@@ -27,9 +30,9 @@ export default function RootLayout({
             <div className="flex flex-col flex-1 min-w-0 h-full">
               <Header />
               
-              <div className="bg-orange-500 flex-1 overflow-y-auto p-4 m-4 rounded-2xl">
+              <main className="flex-1 overflow-y-auto p-4 sm:p-6">
                 { children }
-              </div>
+              </main>
             </div>
 
           </div>

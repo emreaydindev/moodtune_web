@@ -4,7 +4,7 @@ import { AppBar, Toolbar, Button, Box, Container, IconButton, Drawer, List, List
 import Link from 'next/link';
 import MenuIcon from '@mui/icons-material/Menu';
 import React from 'react';
-import { Info, Money, Star, WbSunny, DarkMode } from '@mui/icons-material';
+import { Whatshot, Star, WbSunny, DarkMode } from '@mui/icons-material';
 import ThemeSwitcher from './ThemeSwitcher';
 import { useColorMode } from '@/context/ThemeContext';
 import Logo from './Logo';
@@ -42,16 +42,16 @@ const Navbar = () => {
         <Box sx={{ width: 280, display: 'flex', flexDirection: 'column', height: '100%', p: 3 }}>
 
           <List>
-            {['Features', 'Contact'].map((text, index) => (
+            {['Features', 'Trending'].map((text, index) => (
               <ListItem key={text} disablePadding>
                 <ListItemButton
                   component={Link}
-                  href={(index === 0) ? `#${text.toLowerCase()}` : `/${text.toLowerCase()}`}
+                  href={(index === 0) ? `/#${text.toLowerCase()}` : `/${text.toLowerCase()}`}
                   onClick={toggleDrawer(false)}
                   sx={{ borderRadius: "12px", mb: 0.5 }}
                 >
                   <ListItemIcon sx={{ minWidth: 40 }}>
-                    {(index === 0) ? <Star /> : <Info />}
+                    {(index === 0) ? <Star /> : <Whatshot />}
                   </ListItemIcon>
                   <ListItemText
                     primary={text}
@@ -100,17 +100,17 @@ const Navbar = () => {
               onClick={toggleDrawer(false)}
               sx={{ borderRadius: '12px', textTransform: 'none', py: 1.5, fontWeight: 600 }}
             >
-              Register
+              Get started
             </Button>
             <Button
               variant="contained"
               fullWidth
               component={Link}
-              href="/login"
+              href="/browse"
               onClick={toggleDrawer(false)}
               sx={{ borderRadius: '12px', textTransform: 'none', py: 1.5, boxShadow: 'none', fontWeight: 600 }}
             >
-              Login
+              Open app
             </Button>
           </Box>
         </Box>
@@ -123,11 +123,11 @@ const Navbar = () => {
             <Logo />
 
             <Box sx={{ display: { xs: 'none', md: 'flex' }, gap: 3, ml: 4, flexGrow: 1 }}>
-              <Button component={Link} href="#features" color="inherit" sx={{ textTransform: 'none', fontWeight: 700 }}>
+              <Button component={Link} href="/#features" color="inherit" sx={{ textTransform: 'none', fontWeight: 700 }}>
                 Features
               </Button>
-              <Button component={Link} href="/contact" color="inherit" sx={{ textTransform: 'none', fontWeight: 700 }}>
-                Contact
+              <Button component={Link} href="/trending" color="inherit" sx={{ textTransform: 'none', fontWeight: 700 }}>
+                Trending
               </Button>
             </Box>
 
@@ -139,16 +139,16 @@ const Navbar = () => {
                 component={Link}
                 href='/register'
               >
-                Register
+                Get started
               </Button>
               <Button
                 variant="contained"
                 color="primary"
                 component={Link}
-                href='/login'
+                href='/browse'
                 sx={{ borderRadius: '12px', textTransform: 'none', fontWeight: 600, boxShadow: 'none' }}
               >
-                Login
+                Open app
               </Button>
 
               <ThemeSwitcher />

@@ -1,3 +1,4 @@
+"use client";
 import { BottomNavigation, BottomNavigationAction } from "@mui/material";
 import { usePathname } from "next/navigation";
 import { MENU_ITEMS, NavItemIcon } from "../utilities/MenuUtilities";
@@ -16,6 +17,7 @@ export default function BottomNavBar() {
             MENU_ITEMS.filter((val) => ["both", "bottomnavbar"].includes(val.view_type))
                 .map((itemData, index) => {
                     return <BottomNavigationAction 
+                                key={itemData.id}
                                 icon={<NavItemIcon selected={index === value} data={itemData} />} 
                                 LinkComponent={Link}
                                 href={itemData.link!}

@@ -1,13 +1,10 @@
 import { Metadata } from "next";
+import ProfileContent from "./content";
 
 export const metadata: Metadata = {
-    title: "Profile"
-}
+    title: "Profile",
+};
 
 export default function Page() {
-    return <>
-    <h1>
-        Profile
-    </h1>
-    </>;
+    return <ProfileContent />;
 }

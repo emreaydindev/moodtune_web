@@ -1,12 +1,73 @@
 "use client"
-import { Box, InputAdornment, OutlinedInput, useMediaQuery, useTheme } from "@mui/material";
+import { Avatar, Box, InputAdornment, OutlinedInput, useMediaQuery, useTheme } from "@mui/material";
 import SearchRoundedIcon from '@mui/icons-material/SearchRounded';
-import AccountIcon from '@mui/icons-material/AccountCircle';
 import CloseIcon from '@mui/icons-material/Close';
 import Link from "next/link";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import DashboardLogo from "./DashboardLogo";
-import { useState } from "react";
+import { Suspense, useState } from "react";
 import { RoundedSquareIconButton } from "./RoundedSquareIconButton";
+import { useHydrated, usePreferences } from "@/lib/store";
+
+/** Defined outside Header so typing doesn't remount the input and lose focus. */
+function SearchBar({ flexGrow, autoFocus = false }: { flexGrow: number, autoFocus?: boolean }) {
+    const router = useRouter();
+    const pathname = usePathname();
+    const params = useSearchParams();
+    const current = pathname === "/search" ? params.get("q") ?? "" : "";
+    const [value, setValue] = useState(current);
+    const [lastCurrent, setLastCurrent] = useState(current);
+
+    // Keep the box in step when the URL's query changes (back/forward).
+    if (current !== lastCurrent) {
+        setLastCurrent(current);
+        setValue(current);
+    }
+
+    return (
+        <Box
+            component="form"
+            role="search"
+            onSubmit={(e: React.FormEvent) => {
+                e.preventDefault();
+                const q = value.trim();
+                if (q) router.push(`/search?q=${encodeURIComponent(q)}`);
+            }}
+            sx={{ flexGrow, marginRight: 2, display: "flex", maxWidth: 520 }}
+        >
+            <OutlinedInput
+                size="small"
+                fullWidth
+                autoFocus={autoFocus}
+                placeholder="Search a movie or a TV show"
+                value={value}
+                onChange={(e) => setValue(e.target.value)}
+                inputProps={{ "aria-label": "Search movies and series", enterKeyHint: "search" }}
+                startAdornment={
+                    <InputAdornment position="start" sx={{ color: 'text.primary' }}>
+                        <SearchRoundedIcon fontSize="small" />
+                    </InputAdornment>
+                }
+            />
+        </Box>
+    );
+}
+
+function ProfileAvatar() {
+    const hydrated = useHydrated();
+    const [prefs] = usePreferences();
+    const initial = hydrated && prefs.name ? prefs.name[0].toUpperCase() : "?";
+    return (
+        <Box
+            sx={{ borderRadius: 200, marginRight: 1, textDecoration: "none" }}
+            component={Link}
+            href={"/profile"}
+            aria-label="Your profile"
+        >
+            <Avatar sx={{ width: 36, height: 36, bgcolor: "primary.main", color: "primary.on", fontWeight: 700 }}>{initial}</Avatar>
+        </Box>
+    );
+}
 
 export default function Header() {
 
@@ -14,27 +75,10 @@ export default function Header() {
     const isMobile = useMediaQuery(theme.breakpoints.down(640));
     const [searchOpen, setSearchOpen] = useState(false)
 
-    const SearchBar = ({flexGrow}: {flexGrow: number}) => {
-        return (
-            <OutlinedInput
-                size="small"
-                placeholder="Search a movie or a TV show"
-                sx={{
-                    flexGrow,
-                    marginRight: 2
-                }}
-                startAdornment={
-                    <InputAdornment position="start" sx={{ color: 'text.primary' }}>
-                        <SearchRoundedIcon fontSize="small" />
-                    </InputAdornment>
-                }
-            />
-        );
-    }
-
     const SearchToggleButton = () => {
         return <RoundedSquareIconButton
             onClick={() => setSearchOpen(!searchOpen)}
+            aria-label={searchOpen ? "Close search" : "Open search"}
         >
             {
                 (searchOpen) ?
@@ -57,6 +101,7 @@ export default function Header() {
                 alignItems: "center"
             }}
         >
+            <Suspense>
             {
                 (isMobile) ?
                     (searchOpen) ?
@@ -68,7 +113,7 @@ export default function Header() {
                                 marginRight: 2
                             }}
                         >
-                            <SearchBar flexGrow={1} />
+                            <SearchBar flexGrow={1} autoFocus />
                             <SearchToggleButton />
                         </Box> :
                         <Box
@@ -84,19 +129,14 @@ export default function Header() {
                             <Box sx={{flexGrow: 1}}></Box>
                             <SearchToggleButton />
                         </Box> :
-                    <SearchBar flexGrow={0.2} />
+                    <SearchBar flexGrow={1} />
 
             }
+            </Suspense>
 
             <Box sx={{flexGrow: (isMobile) ? 0 : 1}}></Box>
 
-            <Box 
-                sx={{borderRadius: 200, marginRight: 1}}
-                component={Link}
-                href={"/profile"}
-            >
-                <AccountIcon fontSize="large" />
-            </Box>
+            <ProfileAvatar />
         </Box>
     );
 }

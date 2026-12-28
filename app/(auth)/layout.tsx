@@ -5,8 +5,10 @@ import { AuthContainer } from "./components/AuthContainer";
 import Logo from "@/components/Logo";
 import { Dancing_Script } from "next/font/google";
 import { Metadata } from "next";
+import { SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
     template: "%s | MoodTune",
     default: "Auth | MoodTune",

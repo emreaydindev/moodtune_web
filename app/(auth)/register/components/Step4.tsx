@@ -1,5 +1,7 @@
 import { Box, Button, Stack, Typography, CircularProgress, Alert, Container } from "@mui/material";
 import { useState, useCallback } from "react";
+import { useRouter } from "next/navigation";
+import { updatePreferences } from "@/lib/store";
 import LocationOnIcon from '@mui/icons-material/LocationOn';
 import PublicIcon from '@mui/icons-material/Public';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
@@ -9,6 +11,7 @@ export default function Step4({
 }: {
     changeStep: (s: number) => void, userState: any, setUserState: (v: any) => void
 }) {
+    const router = useRouter();
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState<string | null>(null);
 
@@ -30,8 +33,9 @@ export default function Step4({
                 setUserState({
                     ...userState,
                     location: {
-                        lat: position.coords.latitude,
-                        lng: position.coords.longitude
+                        // Rounded to ~1 km: plenty for the weather, kinder to privacy.
+                        lat: Math.round(position.coords.latitude * 100) / 100,
+                        lng: Math.round(position.coords.longitude * 100) / 100
                     }
                 });
                 setLoading(false);
@@ -44,11 +48,23 @@ export default function Step4({
         );
     }, [userState, setUserState]);
 
-    const handleSubmit = () => {
-        // Burada API'ye kayıt isteği atılacak (RegisterPage içindeki submit fonksiyonu tetiklenebilir)
-        console.log("Final User Data:", userState);
-        alert("Registration Complete! Check console for data.");
+    // Guest mode: the answers are saved in this browser. When accounts exist,
+    // this is where the sign-up request goes.
+    const finish = (withLocation: boolean) => {
+        updatePreferences({
+            name: (userState.name ?? "").trim(),
+            email: (userState.email ?? "").trim(),
+            favoriteGenres: userState.favoriteGenres ?? [],
+            favoritePlatforms: userState.favoritePlatforms ?? [],
+            location: withLocation && hasLocation
+                ? { lat: userState.location.lat, lng: userState.location.lng, label: "Current location" }
+                : null,
+            onlyMyPlatforms: (userState.favoritePlatforms ?? []).length > 0,
+            onboarded: true,
+        });
+        router.push("/browse");
     };
+    const handleSubmit = () => finish(true);
 
     return (
         <Stack spacing={4} sx={{
@@ -61,7 +77,7 @@ export default function Step4({
                     Where are you?
                 </Typography>
                 <Typography variant="body2" color="text.secondary">
-                    To show you the best content available in your region, we need your location.
+                    MoodTune reads the weather where you are to match your picks. Your location stays in this browser.
                 </Typography>
             </Box>
 
@@ -169,12 +185,16 @@ export default function Step4({
                     variant="contained"
                     color="success" // Kayıt bitişi olduğu için yeşil (success) veya primary olabilir
                     onClick={handleSubmit}
-                    disabled={!hasLocation} // Konum seçilmeden bitirmesin
+                    disabled={!hasLocation}
                     sx={{ borderRadius: '10px', fontWeight: 'bold' }}
                 >
-                    Complete Registration
+                    Start watching
                 </Button>
             </Stack>
+
+            <Button variant="text" onClick={() => finish(false)} sx={{ alignSelf: 'center' }}>
+                Skip for now
+            </Button>
 
             {/* Animasyon için keyframes (Global css'e de eklenebilir ama sx içinde de çalışır) */}
             <style jsx global>{`

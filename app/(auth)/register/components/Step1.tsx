@@ -1,8 +1,6 @@
-import { Button, Divider, Stack, Theme, Typography } from "@mui/material";
-import { SigningInput, SigningPasswordInput } from "../../components/SigningInput";
-import AuthNavigatorLink from "../../components/AuthNavigatorLink";
-import GoogleIcon from '@mui/icons-material/Google';
-import { useCallback } from "react";
+import { Alert, Button, Stack, Theme, Typography } from "@mui/material";
+import { SigningInput } from "../../components/SigningInput";
+import { useCallback, useState } from "react";
 
 export default function Step1({ 
     theme, changeStep, userState, setUserState
@@ -18,18 +16,21 @@ export default function Step1({
         setUserState({...userState, "email": val})
     }, [userState, setUserState]);
 
-    const handlePasswordChange = useCallback((val: string) => {
-        setUserState({...userState, "password": val})
-        console.log("changed password")
-    }, [userState, setUserState]);
+    const [error, setError] = useState<string | null>(null);
 
     function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
         event.preventDefault();
-        const formData = new FormData(event.currentTarget);
-        const data = {
-            email: formData.get('email'),
-            password: formData.get('password'),
-        };
+        if (!userState.name.trim()) {
+            setError("Tell us what to call you.");
+            return;
+        }
+        const email = userState.email.trim();
+        if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            setError("That email doesn't look right. You can also leave it empty.");
+            return;
+        }
+        setError(null);
+        changeStep(1);
     }
 
     return (
@@ -44,6 +45,10 @@ export default function Step1({
             >
                 Sign Up
             </Typography>
+
+            <Alert severity="info" sx={{ maxWidth: '321px' }}>
+                Accounts are coming soon. For now, your answers are saved in this browser.
+            </Alert>
 
 
             <Stack
@@ -71,16 +76,12 @@ export default function Step1({
                     theme={theme}
                     name="email"
                     type="email"
-                    label="Email"
+                    label="Email (optional)"
                     value={userState.email}
                     setValue={handleEmailChange}
+                    required={false}
                 />
 
-                <SigningPasswordInput
-                    theme={theme}
-                    value={userState.password}
-                    setValue={handlePasswordChange}
-                />
 
                 <Button
                     variant="contained"
@@ -88,32 +89,11 @@ export default function Step1({
                     type="submit"
                     sx={{ fontWeight: 'bold', py: 1.3, fontSize: '1rem' }}
                 >
-                    Register
+                    Continue
                 </Button>
+                {error && <Alert severity="warning">{error}</Alert>}
             </Stack>
 
-            <Divider sx={{ py: -1 }}>or</Divider>
-
-            <Button
-                variant="outlined"
-                fullWidth
-                startIcon={<GoogleIcon />}
-                onClick={() => {
-                    changeStep(1);
-                }}
-                sx={{ fontWeight: 'bold', py: 1.3, fontSize: '1rem' }}
-            >
-                Sign Up with Google
-            </Button>
-
-            <Stack spacing={1.5} sx={{ width: '100%', mt: 2.5 }}>
-                <AuthNavigatorLink
-                    theme={theme}
-                    link="/login"
-                    prefixText="Already have an account?"
-                    linkText="Login"
-                />
-            </Stack>
         </Stack>
     );
 }
