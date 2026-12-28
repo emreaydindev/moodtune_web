@@ -6,14 +6,11 @@ import SentimentSatisfiedAltIcon from '@mui/icons-material/SentimentSatisfiedAlt
 import SettingsSuggestIcon from '@mui/icons-material/SettingsSuggest';
 import { useEffect, useState } from "react";
 import { STATIC_DARK_POSTERS, STATIC_LIGHT_POSTERS } from "@/common/static_poster_data";
+import { useHydrated } from "@/lib/store";
 
 export default function Page() {
 
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+  const mounted = useHydrated();
 
   const theme = useTheme();
 

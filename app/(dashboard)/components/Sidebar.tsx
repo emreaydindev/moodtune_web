@@ -1,5 +1,5 @@
 "use client";
-import { Box, Divider, IconButton } from "@mui/material";
+import { Box, Divider } from "@mui/material";
 import DashboardLogo from "./DashboardLogo";
 import SidebarNavItem from "./SidebarNavItem";
 import CloseSidebarIcon from '@mui/icons-material/FirstPage';

@@ -12,6 +12,8 @@ export const ThemeContextProvider = ({ children }: { children: React.ReactNode }
   const [mode, setMode] = useState<'light' | 'dark'>('light');
   const [mounted, setMounted] = useState(false);
 
+  // Reading the saved theme has to wait for the browser, so this effect runs once after hydration.
+  /* eslint-disable react-hooks/set-state-in-effect */
   useEffect(() => {
     const savedMode = localStorage.getItem('themeMode') as 'light' | 'dark';
     if (savedMode) {
@@ -21,6 +23,7 @@ export const ThemeContextProvider = ({ children }: { children: React.ReactNode }
     }
     setMounted(true);
   }, []);
+  /* eslint-enable react-hooks/set-state-in-effect */
 
   const colorMode = useMemo(() => ({
     toggleColorMode: () => {

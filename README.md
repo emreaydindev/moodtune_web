@@ -6,7 +6,7 @@ MoodTune is the web app of the MoodTune project. Tell it how you feel, let it re
 
 ## Features
 
-- **For you now** (`/browse`): pick one of eight moods; MoodTune blends it with the live weather, the time of day and your favourite genres, explains why ("Rainy night + cozy mood → Mystery, Family, Romance"), and lets you shuffle, switch between movies and series, and limit results to your own services.
+- **For you now** (`/browse`): pick one of eight moods; MoodTune blends it with the live weather, the time of day and your favourite genres, explains why ("Rainy night + cozy mood → Mystery, Romance, Family"), and lets you shuffle, switch between movies and series, and limit results to your own services.
 - **Trending** (`/trending`): what's popular today or this week, for movies, series or both.
 - **Title pages** (`/title/movie/603`): trailer, cast, rating, runtime, where to stream, rent or buy in your country, and more like this.
 - **Library** (`/library`): watchlist, watched and favourites, with sorting and a "Surprise me" button.

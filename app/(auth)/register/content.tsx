@@ -1,6 +1,7 @@
 "use client";
 
-import { Container, Theme, useTheme } from "@mui/material";
+import { Container, useTheme } from "@mui/material";
+import type { RegisterState } from "./types";
 import { useState } from "react";
 import Step1 from "./components/Step1";
 import Step2 from "./components/Step2";
@@ -13,7 +14,7 @@ export default function Content() {
 
     const [step, setStep] = useState(1);
 
-    const [userData, setUserData] = useState({
+    const [userData, setUserData] = useState<RegisterState>({
         "name": "",
         "email": "",
         "favoriteGenres": [],

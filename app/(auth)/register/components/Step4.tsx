@@ -1,3 +1,4 @@
+import type { RegisterState, StepProps } from "../types";
 import { Box, Button, Stack, Typography, CircularProgress, Alert, Container } from "@mui/material";
 import { useState, useCallback } from "react";
 import { useRouter } from "next/navigation";
@@ -9,13 +10,14 @@ import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 export default function Step4({
     changeStep, userState, setUserState
 }: {
-    changeStep: (s: number) => void, userState: any, setUserState: (v: any) => void
+    changeStep: StepProps["changeStep"], userState: RegisterState, setUserState: StepProps["setUserState"]
 }) {
     const router = useRouter();
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState<string | null>(null);
 
-    const hasLocation = userState.location?.lat !== null && userState.location?.lng !== null;
+    const { lat, lng } = userState.location;
+    const hasLocation = lat !== null && lng !== null;
 
     const handleDetectLocation = useCallback(() => {
         setLoading(true);
@@ -56,8 +58,8 @@ export default function Step4({
             email: (userState.email ?? "").trim(),
             favoriteGenres: userState.favoriteGenres ?? [],
             favoritePlatforms: userState.favoritePlatforms ?? [],
-            location: withLocation && hasLocation
-                ? { lat: userState.location.lat, lng: userState.location.lng, label: "Current location" }
+            location: withLocation && lat !== null && lng !== null
+                ? { lat, lng, label: "Current location" }
                 : null,
             onlyMyPlatforms: (userState.favoritePlatforms ?? []).length > 0,
             onboarded: true,
@@ -112,7 +114,7 @@ export default function Step4({
                                 Location Set!
                             </Typography>
                             <Typography variant="caption" color="text.secondary">
-                                {userState.location.lat.toFixed(4)}, {userState.location.lng.toFixed(4)}
+                                {lat?.toFixed(2)}, {lng?.toFixed(2)}
                             </Typography>
                         </Stack>
                     ) : (

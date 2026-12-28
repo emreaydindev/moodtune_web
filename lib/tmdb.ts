@@ -8,7 +8,8 @@ import type {
     WatchProvider,
 } from "./types";
 
-const TMDB_BASE = "https://api.themoviedb.org/3";
+// TMDB_API_BASE only exists so tests can point at a local stub.
+const TMDB_BASE = process.env.TMDB_API_BASE || "https://api.themoviedb.org/3";
 
 export class TmdbError extends Error {
     constructor(

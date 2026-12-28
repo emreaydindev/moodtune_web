@@ -43,11 +43,11 @@ export function useWeather(location: SavedLocation | null) {
         }
         const cached = readCache({ lat, lng });
         if (cached) {
-            setWeather(cached); // eslint-disable-line react-hooks/set-state-in-effect
+            setWeather(cached);
             return;
         }
         const controller = new AbortController();
-        setLoading(true); // eslint-disable-line react-hooks/set-state-in-effect
+        setLoading(true);
         setError(null);
         fetchWeather(lat, lng, controller.signal)
             .then((w) => {

@@ -69,24 +69,22 @@ function ProfileAvatar() {
     );
 }
 
+function SearchToggleButton({ open, onToggle }: { open: boolean, onToggle: () => void }) {
+    return <RoundedSquareIconButton
+        onClick={onToggle}
+        aria-label={open ? "Close search" : "Open search"}
+    >
+        {open ? <CloseIcon /> : <SearchRoundedIcon />}
+    </RoundedSquareIconButton>
+}
+
 export default function Header() {
 
     const theme = useTheme();
     const isMobile = useMediaQuery(theme.breakpoints.down(640));
     const [searchOpen, setSearchOpen] = useState(false)
 
-    const SearchToggleButton = () => {
-        return <RoundedSquareIconButton
-            onClick={() => setSearchOpen(!searchOpen)}
-            aria-label={searchOpen ? "Close search" : "Open search"}
-        >
-            {
-                (searchOpen) ?
-                    <CloseIcon /> :
-                    <SearchRoundedIcon />
-            }
-        </RoundedSquareIconButton>
-    }
+    const toggleSearch = () => setSearchOpen(!searchOpen);
 
     return (
         <Box
@@ -114,7 +112,7 @@ export default function Header() {
                             }}
                         >
                             <SearchBar flexGrow={1} autoFocus />
-                            <SearchToggleButton />
+                            <SearchToggleButton open={searchOpen} onToggle={toggleSearch} />
                         </Box> :
                         <Box
                             sx={{
@@ -127,7 +125,7 @@ export default function Header() {
                         >
                             <DashboardLogo sidebarOpen />
                             <Box sx={{flexGrow: 1}}></Box>
-                            <SearchToggleButton />
+                            <SearchToggleButton open={searchOpen} onToggle={toggleSearch} />
                         </Box> :
                     <SearchBar flexGrow={1} />
 

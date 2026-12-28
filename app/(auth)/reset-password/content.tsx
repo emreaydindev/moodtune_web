@@ -11,11 +11,7 @@ export default function Content() {
 
     function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
         event.preventDefault();
-        const formData = new FormData(event.currentTarget);
-        const data = {
-            password: formData.get('password'),
-            confirmPassword: formData.get('confirmPassword'),
-        };
+        // Kept for when accounts exist: save the new password here.
     }
 
     return (

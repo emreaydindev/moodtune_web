@@ -11,10 +11,7 @@ export default function Content() {
 
     function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
         event.preventDefault();
-        const formData = new FormData(event.currentTarget);
-        const data = {
-            email: formData.get('email'),
-        };
+        // Kept for when accounts exist: send the reset link here.
     }
 
     return (
@@ -38,7 +35,7 @@ export default function Content() {
                         maxWidth: '321px'
                     }}
                 >
-                    Enter your email address below and we'll send you a link to reset your password.
+                    Enter your email address below and we&apos;ll send you a link to reset your password.
                 </Typography>
 
 

@@ -1,4 +1,5 @@
-import { Box, Chip, Grid, Button, Stack, Typography, Theme } from "@mui/material";
+import type { RegisterState, StepProps } from "../types";
+import { Box, Chip, Button, Stack, Typography } from "@mui/material";
 import { useCallback, useMemo } from "react";
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import { GENRES } from "@/common/genre_data";
@@ -6,13 +7,13 @@ import { GENRES } from "@/common/genre_data";
 export default function Step2({
     changeStep, userState, setUserState
 }: {
-    changeStep: (s: number) => void, userState: any, setUserState: (v: any) => void
+    changeStep: StepProps["changeStep"], userState: RegisterState, setUserState: StepProps["setUserState"]
 }) {
 
     const toggleGenre = useCallback((genreId: number | string) => {
         const current = userState.favoriteGenres || [];
         const next = current.includes(genreId)
-            ? current.filter((g: number) => g !== genreId)
+            ? current.filter((g) => g !== genreId)
             : [...current, genreId];
 
         setUserState({ ...userState, favoriteGenres: next });

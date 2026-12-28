@@ -1,3 +1,4 @@
+import type { RegisterState, StepProps } from "../types";
 import { Alert, Button, Stack, Theme, Typography } from "@mui/material";
 import { SigningInput } from "../../components/SigningInput";
 import { useCallback, useState } from "react";
@@ -5,7 +6,7 @@ import { useCallback, useState } from "react";
 export default function Step1({ 
     theme, changeStep, userState, setUserState
 } : { 
-    theme: Theme, changeStep: (step: number) => void, userState: any, setUserState: (val: any) => void
+    theme: Theme, changeStep: StepProps["changeStep"], userState: RegisterState, setUserState: StepProps["setUserState"]
 }) {
 
     const handleNameChange = useCallback((val: string) => {

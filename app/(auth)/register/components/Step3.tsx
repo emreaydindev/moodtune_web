@@ -1,3 +1,4 @@
+import type { RegisterState, StepProps } from "../types";
 import { Box, Button, Stack, Typography, Avatar, Grid, Paper } from "@mui/material";
 import { useCallback, useMemo } from "react";
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
@@ -6,7 +7,7 @@ import { STREAMING_PROVIDERS } from "@/common/provider_data";
 export default function Step3({
     changeStep, userState, setUserState
 }: {
-    changeStep: (s: number) => void, userState: any, setUserState: (v: any) => void
+    changeStep: StepProps["changeStep"], userState: RegisterState, setUserState: StepProps["setUserState"]
 }) {
 
     const togglePlatform = useCallback((platformId: number) => {
@@ -36,7 +37,7 @@ export default function Step3({
                     Pick Your Stage
                 </Typography>
                 <Typography variant="body2" color="text.secondary">
-                    Select the platforms you use. We'll show you content available on them.
+                    Select the platforms you use. We&apos;ll show you content available on them.
                 </Typography>
             </Box>
 
