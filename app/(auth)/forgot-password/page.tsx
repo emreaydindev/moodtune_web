@@ -1,10 +1,6 @@
-import Content from "./content";
-import { Metadata } from "next";
+import { redirect } from "next/navigation";
 
-export const metadata: Metadata = {
-    title: "Forgot Password"
-}
-
+// Password flows return once real accounts exist. In guest mode there is no password.
 export default function Page() {
-    return <Content />;
+    redirect("/login");
 }

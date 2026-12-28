@@ -1,28 +1,24 @@
 "use client";
-import { Box, Button, Container, Typography, Card, CardContent, Divider, Stack, Grid, useTheme, useMediaQuery } from "@mui/material";
+import { Box, Button, Container, Stack, Typography } from "@mui/material";
 import Link from "next/link";
-import CloudIcon from '@mui/icons-material/Cloud';
-import SentimentSatisfiedAltIcon from '@mui/icons-material/SentimentSatisfiedAlt';
-import SettingsSuggestIcon from '@mui/icons-material/SettingsSuggest';
 import { useEffect, useState } from "react";
-import { STATIC_DARK_POSTERS, STATIC_LIGHT_POSTERS } from "@/common/static_poster_data";
+import { STATIC_DARK_POSTERS } from "@/common/static_poster_data";
+
+const STEPS = [
+  { n: "1", title: "Share your weather", desc: "Allow your location or type a city. MoodTune reads the current weather there." },
+  { n: "2", title: "Pick a mood", desc: "Calm, tense, romantic, curious. Or skip it and let the weather set the tone." },
+  { n: "3", title: "Press play", desc: "Get one strong pick and a few rows to browse, on the services you already have." },
+];
+
+const FEATURES = [
+  { title: "Picks that explain themselves", desc: "Every suggestion says why: a rainy night and a calm mood, for example." },
+  { title: "Only what you can watch", desc: "Choose your streaming services and country, and MoodTune sticks to them." },
+  { title: "A watchlist that stays yours", desc: "Save, mark as watched and favourite. It all lives in your browser, with an export button." },
+  { title: "Trailers and where to watch", desc: "Each title page has the trailer, the cast and every place to stream, rent or buy it." },
+];
 
 export default function Page() {
-
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  const theme = useTheme();
-
-  const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
-  const isTablet = useMediaQuery(theme.breakpoints.between('sm', 'md'));
-
-  const isDarkMode = theme.palette.mode === 'dark';
-
-  const posters = isDarkMode ? STATIC_DARK_POSTERS : STATIC_LIGHT_POSTERS;
+  const posters = STATIC_DARK_POSTERS;
   const [currentIndex, setCurrentIndex] = useState(0);
 
   useEffect(() => {
@@ -32,63 +28,41 @@ export default function Page() {
     return () => clearInterval(timer);
   }, [posters.length]);
 
-  const getStepImage = (index: number) => {
-    if (!mounted) return "";
-
-    const images = {
-      light: ["/hiw_first_light.png", "/hiw_second_light.png", "/hiw_third_light.png"],
-      dark: ["/hiw_first.png", "/hiw_second.png", "/hiw_third.png"]
-    };
-
-    return isDarkMode ? images.dark[index] : images.light[index];
-  };
-
   return (
-    <Box className="content" sx={{ bgcolor: 'background.default', color: 'text.primary' }}>
+    <Box sx={{ bgcolor: 'background.default', color: 'text.primary' }}>
       <section id="hero">
-        <Box sx={{
-          position: 'relative',
-          height: '600px',
-          width: '100%',
-          display: 'flex',
-          alignItems: 'center',
-          overflow: 'hidden',
-          mt: 2,
-          bgcolor: 'black',
-        }}>
-
-          {/* Her poster için ayrı bir katman oluşturuyoruz */}
+        <Box sx={{ position: 'relative', minHeight: { xs: 520, md: 620 }, display: 'flex', alignItems: 'flex-end', overflow: 'hidden', bgcolor: '#0E0E10' }}>
           {posters.map((url, index) => (
             <Box
               key={url}
+              aria-hidden
               sx={{
                 position: 'absolute',
                 inset: 0,
-                backgroundImage: `linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url(${url})`,
+                backgroundImage: `url(${url})`,
                 backgroundSize: 'cover',
-                backgroundPosition: 'center',
-                transition: 'opacity 1.5s ease-in-out', // Çok yumuşak geçiş
-                opacity: currentIndex === index ? 1 : 0, // Sadece aktif olan görünür
-                zIndex: currentIndex === index ? 1 : 0,
+                backgroundPosition: 'center 25%',
+                transition: 'opacity 1.5s ease-in-out',
+                opacity: currentIndex === index ? 1 : 0,
               }}
             />
           ))}
+          <Box sx={{ position: 'absolute', inset: 0, background: 'linear-gradient(90deg, rgba(14,14,16,.92) 0%, rgba(14,14,16,.7) 50%, rgba(14,14,16,.3) 100%), linear-gradient(0deg, rgba(14,14,16,1) 0%, rgba(14,14,16,0) 40%)' }} />
 
-          {/* İÇERİK: Z-index ile tüm posterlerin üzerinde durmalı */}
-          <Container maxWidth="md" sx={{ position: 'relative', zIndex: 10 }}>
-            <Box sx={{ textAlign: 'center' }}>
-              <Typography variant={isMobile ? "h4" : isTablet ? "h3" : "h2"} sx={{ fontFamily: 'Sora', fontWeight: 800, color: 'white', mb: 3 }}>
-                Let the weather shape your mood
+          <Container maxWidth="lg" sx={{ position: 'relative', pb: { xs: 6, md: 10 }, color: '#F4F2EE' }}>
+            <Box sx={{ maxWidth: 640 }}>
+              <Typography variant="h1" sx={{ fontSize: { xs: 40, md: 64 }, mb: 2.5 }}>
+                What to watch, for the weather outside and the mood you&apos;re in.
               </Typography>
-              <Typography variant={isMobile ? "body1" : "h6"} sx={{ fontFamily: 'Sora', fontWeight: 300, color: 'rgba(255,255,255,0.8)', mb: 4 }}>
-                MoodTune reads your local weather and finds the perfect shows and films to match how you feel. Discover what to watch based on the world around you.
+              <Typography sx={{ fontSize: { xs: 16, md: 18 }, lineHeight: 1.6, opacity: 0.8, mb: 4, maxWidth: 520 }}>
+                MoodTune reads your local weather, asks how you feel, and picks movies and series on the services you already have. Free, and no account needed.
               </Typography>
-              <Stack direction="row" spacing={2} justifyContent="center">
-                <Button variant="contained" size="large" component={Link} href="/register" sx={{ borderRadius: '16px', px: 6, py: 1.5, fontWeight: 700, textTransform: 'none' }}>
-                  Start
+              <Stack direction="row" spacing={1.5}>
+                <Button variant="contained" size="large" component={Link} href="/register" sx={{ bgcolor: '#F4F2EE', color: '#141416', '&:hover': { bgcolor: '#fff' } }}>
+                  Get started
                 </Button>
-                <Button variant="outlined" size="large" component={Link} href="#howitworks" sx={{ borderRadius: '16px', px: 4, color: 'white', borderColor: 'white', textTransform: 'none' }}>
-                  Explore
+                <Button size="large" component={Link} href="/browse" sx={{ color: '#F4F2EE', '&:hover': { bgcolor: 'rgba(255,255,255,0.08)' } }}>
+                  Open the app
                 </Button>
               </Stack>
             </Box>
@@ -96,85 +70,68 @@ export default function Page() {
         </Box>
       </section>
 
+      <section id="howitworks">
+        <Container maxWidth="lg" sx={{ py: { xs: 8, md: 12 } }}>
+          <Typography variant="h3" component="h2" sx={{ mb: 6, maxWidth: 560 }}>
+            How it works
+          </Typography>
+          <Box sx={{ display: 'grid', gap: { xs: 4, md: 6 }, gridTemplateColumns: { xs: '1fr', md: 'repeat(3, 1fr)' } }}>
+            {STEPS.map((s) => (
+              <Box key={s.n} sx={{ borderTop: '1px solid', borderColor: 'divider', pt: 3 }}>
+                <Typography color="text.secondary" sx={{ fontFamily: 'var(--font-sora), Sora, sans-serif', mb: 2 }}>
+                  {s.n}
+                </Typography>
+                <Typography variant="h5" component="h3" sx={{ mb: 1 }}>
+                  {s.title}
+                </Typography>
+                <Typography color="text.secondary" sx={{ lineHeight: 1.7 }}>
+                  {s.desc}
+                </Typography>
+              </Box>
+            ))}
+          </Box>
+        </Container>
+      </section>
+
       <section id="features">
-        <Container sx={{ py: 10 }}>
-          <Box sx={{ textAlign: 'center', mb: 8 }}>
-            <Typography variant="overline" color="primary" sx={{ fontWeight: 700, letterSpacing: 2 }}>FEATURES</Typography>
-            <Typography variant={isMobile || isTablet ? "h4" : "h3"} sx={{ fontFamily: 'Sora', fontWeight: 800, mt: 1 }}>Everything you need to find your next favorite</Typography>
-            <Typography variant="body1" color="text.secondary" sx={{ mt: 2, maxWidth: 700, mx: 'auto' }}>
-              MoodTune understands what you want to watch by knowing where you are and how you feel.
-            </Typography>
-          </Box>
-
-          <Grid container spacing={2} justifyContent="center">
-            {[
-              { icon: <CloudIcon fontSize="large" color="primary" />, title: "Weather-based recommendations", desc: "Real-time weather data shapes every suggestion we make." },
-              { icon: <SentimentSatisfiedAltIcon fontSize="large" color="primary" />, title: "Personalized mood matching", desc: "Your preferences create a unique viewing experience." },
-              { icon: <SettingsSuggestIcon fontSize="large" color="primary" />, title: "Smart content discovery", desc: "Find shows and films tailored to your current state." }
-            ].map((feature, index) => (
-              <Grid size={(isMobile ? 12 : isTablet ? 6 : 4)} key={index}>
-                <Box sx={{ textAlign: 'center', p: 3 }}>
-                  <Box sx={{ mb: 2 }}>{feature.icon}</Box>
-                  <Typography variant="h6" sx={{ fontWeight: 700, mb: 1 }}>{feature.title}</Typography>
-                  <Typography variant="body2" color="text.secondary">{feature.desc}</Typography>
-                </Box>
-              </Grid>
+        <Container maxWidth="lg" sx={{ pb: { xs: 8, md: 12 } }}>
+          <Typography variant="h3" component="h2" sx={{ mb: 6, maxWidth: 560 }}>
+            What you get
+          </Typography>
+          <Box sx={{ display: 'grid', columnGap: 6, rowGap: 5, gridTemplateColumns: { xs: '1fr', md: 'repeat(2, 1fr)' } }}>
+            {FEATURES.map((f) => (
+              <Box key={f.title}>
+                <Typography variant="h6" component="h3" sx={{ mb: 0.75 }}>
+                  {f.title}
+                </Typography>
+                <Typography color="text.secondary" sx={{ lineHeight: 1.7, maxWidth: 480 }}>
+                  {f.desc}
+                </Typography>
+              </Box>
             ))}
-          </Grid>
+          </Box>
         </Container>
       </section>
-
-      <Divider />
-
-      <section id="howitworks" style={{ backgroundColor: 'rgba(0,0,0,0.02)' }}>
-        <Container sx={{ py: 10 }}>
-          <Box sx={{ textAlign: 'center', mb: 8 }}>
-            <Typography variant="overline" color="primary" sx={{ fontWeight: 700 }}>PROCESS</Typography>
-            <Typography variant={isMobile || isTablet ? "h4" : "h3"} sx={{ fontFamily: 'Sora', fontWeight: 800, mt: 1 }}>How MoodTune works</Typography>
-          </Box>
-
-          <Grid container spacing={4} justifyContent="center" >
-            {[
-              { step: "1", title: "Share your location", desc: "We check the weather where you are right now." },
-              { step: "2", title: "Analyze your mood", desc: "Weather patterns tell us what mood you might be in." },
-              { step: "3", title: "Get recommendations", desc: "We suggest shows and films that match your mood." }
-            ].map((item, index) => (
-              <Grid size={(isMobile ? 10 : isTablet ? 5 : 4)} key={index}>
-                <Card sx={{ borderRadius: 4, height: '100%', boxShadow: 'none', border: '1px solid rgba(0,0,0,0.05)' }}>
-                  <Box sx={{ height: 200, bgcolor: 'grey.300', backgroundImage: `url(${getStepImage(index)})`, backgroundSize: 'cover', backgroundPosition: "center" }} />
-                  <CardContent sx={{ p: 3 }}>
-                    <Typography variant="h6" sx={{ fontWeight: 800, mb: 1 }}>{item.title}</Typography>
-                    <Typography variant="body2" color="text.secondary">{item.desc}</Typography>
-                  </CardContent>
-                </Card>
-              </Grid>
-            ))}
-          </Grid>
-        </Container>
-      </section>
-
-      <Divider />
 
       <section id="cta">
-        <Container sx={{ py: 10 }}>
-          <Box sx={{
-            bgcolor: 'primary.main',
-            borderRadius: 8,
-            p: { xs: 6, md: 10 },
-            textAlign: 'center',
-            color: 'primary.on',
-            boxShadow: '0 20px 40px rgba(34, 140, 219, 0.3)',
-            m: { xs: 3 }
-          }}>
-            <Typography variant={isMobile || isTablet ? "h4" : "h3"} sx={{ fontWeight: 800, mb: 2, fontFamily: 'Sora' }}>Ready to get started?</Typography>
-            <Typography variant={isMobile ? "body1" : "h6"} sx={{ mb: 4, opacity: 0.9, fontWeight: 300 }}>Join thousands discovering what to watch based on their weather and mood.</Typography>
-            <Button variant="contained" size="large" sx={{ bgcolor: 'black', color: 'white', borderRadius: '12px', px: 6, py: 2, '&:hover': { bgcolor: 'rgba(0,0,0,0.8)' } }}>
-              Sign up
+        <Container maxWidth="lg" sx={{ pb: { xs: 10, md: 14 } }}>
+          <Stack
+            direction={{ xs: 'column', md: 'row' }}
+            spacing={3}
+            sx={{ justifyContent: 'space-between', alignItems: { md: 'center' }, p: { xs: 4, md: 6 }, borderRadius: 2, bgcolor: 'surfaceContainer' }}
+          >
+            <Box>
+              <Typography variant="h4" component="h2" sx={{ mb: 1 }}>
+                Find tonight&apos;s pick in under a minute.
+              </Typography>
+              <Typography color="text.secondary">No account, no card. Your answers stay in your browser.</Typography>
+            </Box>
+            <Button variant="contained" size="large" component={Link} href="/register" sx={{ flexShrink: 0 }}>
+              Get started
             </Button>
-          </Box>
+          </Stack>
         </Container>
       </section>
-
     </Box>
   );
 }

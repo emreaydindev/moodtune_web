@@ -4,7 +4,7 @@ import { AppBar, Toolbar, Button, Box, Container, IconButton, Drawer, List, List
 import Link from 'next/link';
 import MenuIcon from '@mui/icons-material/Menu';
 import React from 'react';
-import { Info, Money, Star, WbSunny, DarkMode } from '@mui/icons-material';
+import { Whatshot, Star, WbSunny, DarkMode } from '@mui/icons-material';
 import ThemeSwitcher from './ThemeSwitcher';
 import { useColorMode } from '@/context/ThemeContext';
 import Logo from './Logo';
@@ -42,22 +42,20 @@ const Navbar = () => {
         <Box sx={{ width: 280, display: 'flex', flexDirection: 'column', height: '100%', p: 3 }}>
 
           <List>
-            {['Features', 'Contact'].map((text, index) => (
+            {['Features', 'Trending'].map((text, index) => (
               <ListItem key={text} disablePadding>
                 <ListItemButton
                   component={Link}
-                  href={(index === 0) ? `#${text.toLowerCase()}` : `/${text.toLowerCase()}`}
+                  href={(index === 0) ? `/#${text.toLowerCase()}` : `/${text.toLowerCase()}`}
                   onClick={toggleDrawer(false)}
-                  sx={{ borderRadius: "12px", mb: 0.5 }}
+                  sx={{ borderRadius: 1, mb: 0.5 }}
                 >
                   <ListItemIcon sx={{ minWidth: 40 }}>
-                    {(index === 0) ? <Star /> : <Info />}
+                    {(index === 0) ? <Star /> : <Whatshot />}
                   </ListItemIcon>
                   <ListItemText
                     primary={text}
-                    slotProps={{
-                      primary: { sx: { fontFamily: 'Sora', fontWeight: 500 } }
-                    }}
+                    
                   />
                 </ListItemButton>
               </ListItem>
@@ -71,7 +69,7 @@ const Navbar = () => {
                   toggleColorMode();
                 }}
                 sx={{
-                  borderRadius: "12px",
+                  borderRadius: 1,
                   bgcolor: theme.palette.mode === 'dark' ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.03)'
                 }}
               >
@@ -79,10 +77,7 @@ const Navbar = () => {
                   {theme.palette.mode === 'dark' ? <WbSunny fontSize="small" /> : <DarkMode fontSize="small" />}
                 </ListItemIcon>
                 <ListItemText
-                  primary={theme.palette.mode === 'dark' ? 'Light Mode' : 'Dark Mode'}
-                  slotProps={{
-                    primary: { sx: { fontFamily: 'Sora', fontWeight: 500 } }
-                  }}
+                  primary={theme.palette.mode === 'dark' ? 'Light mode' : 'Dark mode'}
                 />
               </ListItemButton>
             </ListItem>
@@ -98,57 +93,56 @@ const Navbar = () => {
               component={Link}
               href="/register"
               onClick={toggleDrawer(false)}
-              sx={{ borderRadius: '12px', textTransform: 'none', py: 1.5, fontWeight: 600 }}
+              sx={{ textTransform: 'none', py: 1.2 }}
             >
-              Register
+              Get started
             </Button>
             <Button
               variant="contained"
               fullWidth
               component={Link}
-              href="/login"
+              href="/browse"
               onClick={toggleDrawer(false)}
-              sx={{ borderRadius: '12px', textTransform: 'none', py: 1.5, boxShadow: 'none', fontWeight: 600 }}
+              sx={{ textTransform: 'none', py: 1.2 }}
             >
-              Login
+              Open app
             </Button>
           </Box>
         </Box>
       </Drawer>
 
-      <AppBar position="sticky" color="inherit" elevation={0} sx={{ borderBottom: '1px solid', borderColor: 'divider' }}>
+      <AppBar position="sticky" color="inherit" elevation={0} sx={{ borderBottom: '1px solid', borderColor: 'divider', bgcolor: 'background.default' }}>
         <Container maxWidth="lg">
           <Toolbar sx={{ justifyContent: 'space-between', px: { xs: 0 } }}>
 
             <Logo />
 
             <Box sx={{ display: { xs: 'none', md: 'flex' }, gap: 3, ml: 4, flexGrow: 1 }}>
-              <Button component={Link} href="#features" color="inherit" sx={{ textTransform: 'none', fontWeight: 700 }}>
+              <Button component={Link} href="/#features" color="inherit" sx={{ textTransform: 'none', fontWeight: 500, color: 'text.secondary', '&:hover': { color: 'text.primary', bgcolor: 'transparent' } }}>
                 Features
               </Button>
-              <Button component={Link} href="/contact" color="inherit" sx={{ textTransform: 'none', fontWeight: 700 }}>
-                Contact
+              <Button component={Link} href="/trending" color="inherit" sx={{ textTransform: 'none', fontWeight: 500, color: 'text.secondary', '&:hover': { color: 'text.primary', bgcolor: 'transparent' } }}>
+                Trending
               </Button>
             </Box>
 
             <Box sx={{ display: { xs: 'none', md: 'flex' }, gap: 2, alignItems: 'center' }}>
               <Button
-                variant="outlined"
-                color="primary"
-                sx={{ borderRadius: '12px', textTransform: 'none', fontWeight: 600 }}
+                color="inherit"
+                sx={{ textTransform: 'none', fontWeight: 500 }}
                 component={Link}
                 href='/register'
               >
-                Register
+                Get started
               </Button>
               <Button
                 variant="contained"
                 color="primary"
                 component={Link}
-                href='/login'
-                sx={{ borderRadius: '12px', textTransform: 'none', fontWeight: 600, boxShadow: 'none' }}
+                href='/browse'
+                sx={{ textTransform: 'none' }}
               >
-                Login
+                Open app
               </Button>
 
               <ThemeSwitcher />

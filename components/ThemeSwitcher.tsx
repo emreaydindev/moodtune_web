@@ -1,7 +1,7 @@
 "use client";
 import { useColorMode } from '@/context/ThemeContext';
 import { styled, Switch, FormControlLabel, useTheme, Box } from '@mui/material';
-import { useEffect, useState } from 'react';
+import { useHydrated } from '@/lib/store';
 
 const MaterialUISwitch = styled(Switch)(({ theme }) => ({
   width: 62,
@@ -49,11 +49,7 @@ const MaterialUISwitch = styled(Switch)(({ theme }) => ({
 export default function ThemeSwitcher() {
   const theme = useTheme();
   const { toggleColorMode } = useColorMode();
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+  const mounted = useHydrated();
 
   if (!mounted) {
     return <Box sx={{ width: 62, height: 34 }} />;

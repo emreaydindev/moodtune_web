@@ -11,14 +11,16 @@ export function SigningInput({
     type,
     label,
     value,
-    setValue
+    setValue,
+    required = true
 }: {
     theme: Theme,
     name: string,
     type: string,
     label: string,
     value: string,
-    setValue: (val: string) => void
+    setValue: (val: string) => void,
+    required?: boolean
 }) {
     return (
         <TextField
@@ -28,7 +30,7 @@ export function SigningInput({
             label={label}
             value={value}
             variant="outlined"
-            required
+            required={required}
             slotProps={{
                 inputLabel: {
                     sx: {

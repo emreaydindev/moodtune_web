@@ -11,11 +11,7 @@ export default function Content() {
 
     function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
         event.preventDefault();
-        const formData = new FormData(event.currentTarget);
-        const data = {
-            password: formData.get('password'),
-            confirmPassword: formData.get('confirmPassword'),
-        };
+        // Kept for when accounts exist: save the new password here.
     }
 
     return (
@@ -23,12 +19,9 @@ export default function Content() {
             <Stack spacing={2.5}>
 
                 <Typography
-                    variant="h3"
-                    sx={{
-                        fontFamily: 'var(--font-dancing-script), cursive',
-                        alignSelf: 'flex-start',
-                        fontWeight: 'bold',
-                    }}
+                    variant="h4"
+                    component="h1"
+                    
                 >
                     Reset Password
                 </Typography>

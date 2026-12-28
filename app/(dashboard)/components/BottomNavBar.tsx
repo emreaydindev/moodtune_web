@@ -1,27 +1,30 @@
+"use client";
 import { BottomNavigation, BottomNavigationAction } from "@mui/material";
 import { usePathname } from "next/navigation";
-import { MENU_ITEMS, NavItemIcon } from "../utilities/MenuUtilities";
 import Link from "next/link";
+import { MENU_ITEMS, NavItemIcon } from "../utilities/MenuUtilities";
 
 export default function BottomNavBar() {
-
     const pathname = usePathname();
-    const value = MENU_ITEMS.filter((val) => ["both", "bottomnavbar"].includes(val.view_type)).map((val) => val.link).indexOf(pathname)
+    const items = MENU_ITEMS.filter((val) => ["both", "bottomnavbar"].includes(val.view_type));
+    const value = items.findIndex((val) => val.link === pathname);
 
-    return <BottomNavigation
-        showLabels
-        value={value}
-    >
-        {
-            MENU_ITEMS.filter((val) => ["both", "bottomnavbar"].includes(val.view_type))
-                .map((itemData, index) => {
-                    return <BottomNavigationAction 
-                                icon={<NavItemIcon selected={index === value} data={itemData} />} 
-                                LinkComponent={Link}
-                                href={itemData.link!}
-                                label={index === value ? itemData.title : null}
-                           />
-                })
-        }
-    </BottomNavigation>
+    return (
+        <BottomNavigation
+            showLabels
+            value={value}
+            sx={{ borderTop: "1px solid", borderColor: "divider", bgcolor: "background.default", flexShrink: 0 }}
+        >
+            {items.map((itemData, index) => (
+                <BottomNavigationAction
+                    key={itemData.id}
+                    icon={<NavItemIcon selected={index === value} data={itemData} />}
+                    LinkComponent={Link}
+                    href={itemData.link!}
+                    label={itemData.title}
+                    sx={{ minWidth: 0, "& .MuiBottomNavigationAction-label": { fontSize: 11, mt: 0.25 } }}
+                />
+            ))}
+        </BottomNavigation>
+    );
 }

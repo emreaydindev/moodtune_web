@@ -6,52 +6,22 @@ const footerData = [
   {
     title: "Product",
     links: [
-      {
-        title: "How it works",
-        link: "#howitworks"
-      },
-      {
-        title: "Features",
-        link: "#features"
-      },
+      { title: "How it works", link: "/#howitworks" },
+      { title: "Features", link: "/#features" },
+      { title: "Open the app", link: "/browse" },
     ],
   },
   {
-    title: "Support",
+    title: "Discover",
     links: [
-      {
-        title: "Contact us",
-        link: "/contact"
-      }, 
-      {
-        title: "Feedback",
-        link: "/feedback"
-      },
-    ]
+      { title: "Trending now", link: "/trending" },
+      { title: "Get started", link: "/register" },
+    ],
   },
   {
     title: "Legal",
     links: [
-      {
-        title: "Privacy policy",
-        link: "/privacypolicy"
-      }, 
-      {
-        title: "Terms of service",
-        link: "/termsofservice"
-      },
-      {
-        title: "Cookie settings",
-        link: "/todo/cookiesettings"
-      },
-    ],
-  },
-  {
-    title: "Resources",
-    links: [{
-        title: "Download our app",
-        link: "/todo/playstorelink"
-      },
+      { title: "Privacy", link: "/privacy" },
     ],
   },
 ];
@@ -61,26 +31,29 @@ const Footer = () => {
   return (
     <Box component="footer" sx={{ mt: 'auto', bgcolor: 'background.default' }}>
       <Divider />
-      <Box sx={{ py: 10 }}>
+      <Box sx={{ py: 8 }}>
         <Container maxWidth="lg">
           <Grid container spacing={4} justifyContent="space-between">
             <Grid>
-              <Typography variant="h6" sx={{ fontWeight: 800, mb: 2, fontFamily: 'Sora' }}>
+              <Typography variant="h6" sx={{ mb: 2 }}>
                 MoodTune
               </Typography>
               <Typography variant="body2" color="text.secondary" sx={{ maxWidth: 200, mb: 2 }}>
                 Discover what to watch based on your weather and mood.
               </Typography>
-              <Typography variant="caption" color="text.secondary">
-              © 2026 MoodTune. All rights reserved.
-            </Typography>
+              <Typography variant="caption" color="text.secondary" sx={{ display: 'block' }}>
+                © {new Date().getFullYear()} MoodTune. All rights reserved.
+              </Typography>
+              <Typography variant="caption" color="text.secondary" sx={{ display: 'block', maxWidth: 260, mt: 1 }}>
+                This product uses the TMDB API but is not endorsed or certified by TMDB. Weather by Open-Meteo.
+              </Typography>
             </Grid>
 
             <Grid>
               <Grid container spacing={4}>
                 {footerData.map((section) => (
                   <Grid key={section.title}>
-                    <Typography variant="subtitle2" sx={{ fontWeight: 700, mb: 2, textTransform: 'uppercase', letterSpacing: 1 }}>
+                    <Typography variant="body2" sx={{ fontWeight: 600, mb: 2 }}>
                       {section.title}
                     </Typography>
                     <Stack spacing={1.5}>
@@ -93,7 +66,7 @@ const Footer = () => {
                           color="text.secondary"
                           sx={{ 
                             fontSize: '0.875rem', 
-                            '&:hover': { color: 'primary.main', transition: '0.2s' } 
+                            '&:hover': { color: 'text.primary' } 
                           }}
                         >
                           {link.title}

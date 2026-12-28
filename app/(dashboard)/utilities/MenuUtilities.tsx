@@ -25,7 +25,7 @@ export interface SidebarItemData {
 export const MENU_ITEMS: SidebarItemData[] = [
     {
         id: "browse",
-        title: "Browse",
+        title: "For you",
         link: "/browse",
         section: "general",
         type: "link",
@@ -56,11 +56,12 @@ export const MENU_ITEMS: SidebarItemData[] = [
         view_type: "both"
     },
     {
+        // Guest mode has no session to end, so this leaves the app for the home page.
         id: "logout",
-        title: "Logout",
+        title: "Exit",
+        link: "/",
         section: "settings",
-        type: "button",
-        onclick: () => alert("Logged out!"),
+        type: "link",
         view_type: "sidebar"
     },
     {

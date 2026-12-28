@@ -1,13 +1,11 @@
 import { Metadata } from "next";
+import TrendingContent from "./content";
 
 export const metadata: Metadata = {
-    title: "Trending"
-}
+    title: "Trending",
+    description: "The movies and series everyone is watching today and this week.",
+};
 
 export default function Page() {
-    return <>
-    <h1>
-        Trending
-    </h1>
-    </>;
+    return <TrendingContent />;
 }

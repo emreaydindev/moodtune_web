@@ -1,13 +1,10 @@
 import { Metadata } from "next";
+import LibraryContent from "./content";
 
 export const metadata: Metadata = {
-    title: "Library"
-}
+    title: "Library",
+};
 
 export default function Page() {
-    return <>
-    <h1>
-        Library
-    </h1>
-    </>;
+    return <LibraryContent />;
 }
